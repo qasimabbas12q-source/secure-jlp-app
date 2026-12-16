@@ -1,0 +1,224 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="Secure JLP">
+  <meta name="theme-color" content="#973311">
+  <title>Secure JLP — PIN Lock (Desktop)</title>
+  <link rel="apple-touch-icon" href="../../uploads/3d7b9835-cfad-494b-8a5b-dc89821baecb-61ad76.png">
+  <link rel="icon" type="image/png" href="../../uploads/3d7b9835-cfad-494b-8a5b-dc89821baecb-61ad76.png">
+  <link rel="manifest" href="../../manifest.webmanifest">
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#78350F',
+        'light-primary': '#973311',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#B84A27',
+        'light-on-primary-container': '#FFECE7',
+        'light-secondary': '#1D6A51',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#A7F2D2',
+        'light-on-secondary-container': '#257157',
+        'light-tertiary': '#005C7A',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#00769B',
+        'light-on-tertiary-container': '#E1F3FF',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FBF9F6',
+        'light-on-background': '#1B1C1A',
+        'light-surface': '#FBF9F6',
+        'light-surface-dim': '#DBDAD7',
+        'light-surface-bright': '#FBF9F6',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F5F3F0',
+        'light-surface-container': '#EFEEEB',
+        'light-surface-container-high': '#EAE8E5',
+        'light-surface-container-highest': '#E4E2DF',
+        'light-on-surface': '#1B1C1A',
+        'light-surface-variant': '#FCDCD3',
+        'light-on-surface-variant': '#57423C',
+        'light-outline': '#8B716A',
+        'light-outline-variant': '#DEC0B8',
+        'light-inverse-surface': '#30312F',
+        'light-inverse-on-surface': '#F2F0ED',
+        'light-inverse-primary': '#FFB59F',
+        'dark-primary': '#FFB59F',
+        'dark-on-primary': '#5E1600',
+        'dark-primary-container': '#B84A27',
+        'dark-on-primary-container': '#FFECE7',
+        'dark-secondary': '#8CD5B7',
+        'dark-on-secondary': '#003828',
+        'dark-secondary-container': '#005941',
+        'dark-on-secondary-container': '#85CEAF',
+        'dark-tertiary': '#7DD1FA',
+        'dark-on-tertiary': '#003547',
+        'dark-tertiary-container': '#00769B',
+        'dark-on-tertiary-container': '#E1F3FF',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#131412',
+        'dark-on-background': '#E4E2DF',
+        'dark-surface': '#131412',
+        'dark-surface-dim': '#131412',
+        'dark-surface-bright': '#393938',
+        'dark-surface-container-lowest': '#0E0E0D',
+        'dark-surface-container-low': '#1B1C1A',
+        'dark-surface-container': '#1F201E',
+        'dark-surface-container-high': '#2A2A28',
+        'dark-surface-container-highest': '#343533',
+        'dark-on-surface': '#E4E2DF',
+        'dark-surface-variant': '#57423C',
+        'dark-on-surface-variant': '#DEC0B8',
+        'dark-outline': '#A68B83',
+        'dark-outline-variant': '#57423C',
+        'dark-inverse-surface': '#E4E2DF',
+        'dark-inverse-on-surface': '#30312F',
+        'dark-inverse-primary': '#A53C1A',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '16px',
+        'page-margin-desktop': '24px',
+      },
+      fontFamily: {
+        'display': ['"Outfit"', 'sans-serif'],
+        'headline': ['"Outfit"', 'sans-serif'],
+        'title': ['"Outfit"', 'sans-serif'],
+        'body': ['"Commissioner"', 'sans-serif'],
+        'label': ['"Commissioner"', 'sans-serif'],
+        'mono': ['"Geist Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'mono-lg': ['20px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Commissioner:wght@400;500;600;700&amp;family=Geist+Mono:wght@400;500;600&amp;family=Outfit:wght@500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <main class="min-h-[1024px] w-full bg-light-surface px-page-margin-desktop py-section flex items-center justify-center" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <section class="w-full max-w-[440px] bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-xl flex flex-col gap-gutter-xl">
+      <header class="flex flex-col items-center text-center gap-gutter-md">
+        <img src="https://lh3.googleusercontent.com/aida/ALJJyrCmcF5YOnK5r_oXTbzJGWi6Wi-EJiRZeZa2tKgsCE2ov91qodoTFCqb7qKRgRIrwuuNjXmJT_mODZm1Zw9BHOU5YBnQ4_ky0lhZtn71glW7g2IDyllm9unl3JY5-t-H7xzP7f9IHuBzGzvsnJlkQZedwul7gtTBxHn4W2BTevBr6gTL0IEM636UDNmArutGt_Phe-j_bYG6OAZRk6WfG8pKsQs0UbnLf5w7EBepP0zXOq4UNuKY3sEjCA" alt="Secure JLP Security System logo" class="w-16 h-16 rounded-full object-cover border border-light-outline-variant">
+        <div class="flex flex-col gap-gutter-xs">
+          <h1 class="font-headline text-headline-lg text-light-on-surface" data-design-text-token="headline-lg">Secure JLP</h1>
+          <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Security System • Personal Ledger Vault</p>
+        </div>
+        <span data-component-id="badge-status" data-component-type="badge" data-component-variant="status" role="status" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-light-tertiary-container text-light-on-tertiary-container font-label text-label-md">
+          <span class="material-symbols-outlined text-[14px]" aria-hidden="true">lock</span>
+          <span data-design-text-token="label-md">Vault Locked</span>
+        </span>
+      </header>
+
+      <form id="pin-form" class="flex flex-col gap-gutter-lg">
+        <div class="flex flex-col gap-gutter-sm">
+          <label for="vault-pin" class="font-label text-label-lg text-light-on-surface" data-design-text-token="label-lg">Enter 4-Digit Vault PIN</label>
+          <input id="vault-pin" type="password" inputmode="numeric" maxlength="4" placeholder="••••" class="w-full px-gutter-lg py-gutter-md rounded bg-light-surface-container-low border border-light-outline-variant font-mono text-mono-lg text-center tracking-widest text-light-on-surface focus:border-light-primary focus:ring-0">
+          <p id="pin-hint" class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Default demo PIN: 1234 • Protected on this device</p>
+        </div>
+
+        <button type="submit" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-md min-h-[44px] rounded bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-light-primary-container transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">lock_open</span>
+          <span data-design-text-token="label-lg">Unlock Personal Vault</span>
+        </button>
+
+        <a href="../dashboard-desktop/SecureJlpDashboardDesktop.html" class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-sm min-h-[40px] rounded bg-light-surface-container-low border border-light-outline-variant text-light-on-surface font-label text-label-lg hover:bg-light-surface-container transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">verified_user</span>
+          <span data-design-text-token="label-lg">Quick Open Dashboard</span>
+        </a>
+      </form>
+
+      <footer class="pt-gutter-md border-t border-light-outline-variant flex items-center justify-between">
+        <div class="flex items-center gap-gutter-sm">
+          <span class="inline-block w-2.5 h-2.5 rounded-full bg-light-secondary"></span>
+          <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Local Backup Active</span>
+        </div>
+        <span class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums" data-design-text-token="mono-sm">Ph: 8874633709</span>
+      </footer>
+    </section>
+
+  </main>
+
+  <script>
+    (function () {
+      var form = document.getElementById('pin-form');
+      var input = document.getElementById('vault-pin');
+      var hint = document.getElementById('pin-hint');
+      if (form) {
+        form.addEventListener('submit', function (e) {
+          e.preventDefault();
+          var val = input ? input.value.trim() : '';
+          if (val === '1234' || val === '') {
+            window.location.href = '../dashboard-desktop/SecureJlpDashboardDesktop.html';
+          } else if (hint) {
+            hint.textContent = 'Incorrect PIN — try 1234 or click Quick Open Dashboard';
+          }
+        });
+      }
+    })();
+  </script>
+
+
+</body></html>

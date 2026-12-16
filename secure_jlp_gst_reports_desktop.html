@@ -1,0 +1,319 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="Secure JLP">
+  <meta name="theme-color" content="#973311">
+  <title>Secure JLP — GST &amp; Reports</title>
+  <link rel="apple-touch-icon" href="../../uploads/3d7b9835-cfad-494b-8a5b-dc89821baecb-61ad76.png">
+  <link rel="icon" type="image/png" href="../../uploads/3d7b9835-cfad-494b-8a5b-dc89821baecb-61ad76.png">
+  <link rel="manifest" href="../../manifest.webmanifest">
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#78350F',
+        'light-primary': '#973311',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#B84A27',
+        'light-on-primary-container': '#FFECE7',
+        'light-secondary': '#1D6A51',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#A7F2D2',
+        'light-on-secondary-container': '#257157',
+        'light-tertiary': '#005C7A',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#00769B',
+        'light-on-tertiary-container': '#E1F3FF',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FBF9F6',
+        'light-on-background': '#1B1C1A',
+        'light-surface': '#FBF9F6',
+        'light-surface-dim': '#DBDAD7',
+        'light-surface-bright': '#FBF9F6',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F5F3F0',
+        'light-surface-container': '#EFEEEB',
+        'light-surface-container-high': '#EAE8E5',
+        'light-surface-container-highest': '#E4E2DF',
+        'light-on-surface': '#1B1C1A',
+        'light-surface-variant': '#FCDCD3',
+        'light-on-surface-variant': '#57423C',
+        'light-outline': '#8B716A',
+        'light-outline-variant': '#DEC0B8',
+        'light-inverse-surface': '#30312F',
+        'light-inverse-on-surface': '#F2F0ED',
+        'light-inverse-primary': '#FFB59F',
+        'dark-primary': '#FFB59F',
+        'dark-on-primary': '#5E1600',
+        'dark-primary-container': '#B84A27',
+        'dark-on-primary-container': '#FFECE7',
+        'dark-secondary': '#8CD5B7',
+        'dark-on-secondary': '#003828',
+        'dark-secondary-container': '#005941',
+        'dark-on-secondary-container': '#85CEAF',
+        'dark-tertiary': '#7DD1FA',
+        'dark-on-tertiary': '#003547',
+        'dark-tertiary-container': '#00769B',
+        'dark-on-tertiary-container': '#E1F3FF',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#131412',
+        'dark-on-background': '#E4E2DF',
+        'dark-surface': '#131412',
+        'dark-surface-dim': '#131412',
+        'dark-surface-bright': '#393938',
+        'dark-surface-container-lowest': '#0E0E0D',
+        'dark-surface-container-low': '#1B1C1A',
+        'dark-surface-container': '#1F201E',
+        'dark-surface-container-high': '#2A2A28',
+        'dark-surface-container-highest': '#343533',
+        'dark-on-surface': '#E4E2DF',
+        'dark-surface-variant': '#57423C',
+        'dark-on-surface-variant': '#DEC0B8',
+        'dark-outline': '#A68B83',
+        'dark-outline-variant': '#57423C',
+        'dark-inverse-surface': '#E4E2DF',
+        'dark-inverse-on-surface': '#30312F',
+        'dark-inverse-primary': '#A53C1A',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '16px',
+        'page-margin-desktop': '24px',
+      },
+      fontFamily: {
+        'display': ['"Outfit"', 'sans-serif'],
+        'headline': ['"Outfit"', 'sans-serif'],
+        'title': ['"Outfit"', 'sans-serif'],
+        'body': ['"Commissioner"', 'sans-serif'],
+        'label': ['"Commissioner"', 'sans-serif'],
+        'mono': ['"Geist Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'mono-lg': ['20px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Commissioner:wght@400;500;600;700&amp;family=Geist+Mono:wght@400;500;600&amp;family=Outfit:wght@500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-[1024px] w-full flex bg-light-surface" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Persistent Left Sidebar -->
+    <aside class="w-60 shrink-0 min-h-[1024px] bg-light-surface-container-lowest border-r border-light-outline-variant p-gutter-lg flex flex-col justify-between gap-gutter-xl" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="flex flex-col gap-gutter-xl">
+        <div class="flex flex-col gap-gutter-sm">
+          <div class="flex items-center gap-gutter-sm">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrCmcF5YOnK5r_oXTbzJGWi6Wi-EJiRZeZa2tKgsCE2ov91qodoTFCqb7qKRgRIrwuuNjXmJT_mODZm1Zw9BHOU5YBnQ4_ky0lhZtn71glW7g2IDyllm9unl3JY5-t-H7xzP7f9IHuBzGzvsnJlkQZedwul7gtTBxHn4W2BTevBr6gTL0IEM636UDNmArutGt_Phe-j_bYG6OAZRk6WfG8pKsQs0UbnLf5w7EBepP0zXOq4UNuKY3sEjCA" alt="Secure JLP Security System logo" class="w-9 h-9 rounded-full object-cover border border-light-outline-variant">
+            <div class="flex flex-col">
+              <span class="font-headline text-headline-md text-light-on-surface leading-tight" data-design-text-token="headline-md">Secure JLP</span>
+              <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Security System</span>
+            </div>
+          </div>
+          <span data-component-id="badge-status" data-component-type="badge" data-component-variant="status" role="status" class="inline-flex items-center gap-gutter-xs self-start px-gutter-sm py-gutter-xs rounded-full bg-light-tertiary-container text-light-on-tertiary-container font-label text-label-md">
+            <span class="material-symbols-outlined text-[14px]" aria-hidden="true">verified_user</span>
+            <span data-design-text-token="label-md">Personal Vault</span>
+          </span>
+        </div>
+
+        <nav aria-label="Main menu">
+          <ul data-component-id="list-interactive" data-component-type="list" data-component-variant="interactive" class="flex flex-col gap-gutter-xs">
+            <li>
+              <a href="../dashboard-desktop/SecureJlpDashboardDesktop.html" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded text-light-on-surface-variant font-label text-label-lg hover:bg-light-surface-container-low hover:text-light-on-surface transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-[20px]" aria-hidden="true">dashboard</span>
+                <span data-design-text-token="label-lg">Dashboard</span>
+              </a>
+            </li>
+            <li>
+              <a href="../billing-desktop/SecureJlpBillingDesktop.html" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded text-light-on-surface-variant font-label text-label-lg hover:bg-light-surface-container-low hover:text-light-on-surface transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-[20px]" aria-hidden="true">receipt_long</span>
+                <span data-design-text-token="label-lg">Sale &amp; Purchase</span>
+              </a>
+            </li>
+            <li>
+              <a href="../khata-desktop/SecureJlpKhataDesktop.html" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded text-light-on-surface-variant font-label text-label-lg hover:bg-light-surface-container-low hover:text-light-on-surface transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-[20px]" aria-hidden="true">account_balance_wallet</span>
+                <span data-design-text-token="label-lg">Party Khata</span>
+              </a>
+            </li>
+            <li>
+              <a href="../stock-desktop/SecureJlpStockDesktop.html" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded text-light-on-surface-variant font-label text-label-lg hover:bg-light-surface-container-low hover:text-light-on-surface transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-[20px]" aria-hidden="true">inventory_2</span>
+                <span data-design-text-token="label-lg">Stock &amp; Inventory</span>
+              </a>
+            </li>
+            <li>
+              <a href="../reports-desktop/SecureJlpReportsDesktop.html" aria-current="page" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded bg-light-surface-variant text-light-primary font-label text-label-lg">
+                <span class="material-symbols-outlined text-[20px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">analytics</span>
+                <span data-design-text-token="label-lg">GST &amp; Reports</span>
+              </a>
+            </li>
+          </ul>
+        </nav>
+      </div>
+
+      <div class="pt-gutter-lg border-t border-light-outline-variant flex items-center gap-gutter-sm">
+        <span data-component-id="badge-dot" data-component-type="badge" data-component-variant="dot" role="status" aria-label="Local backup active" class="inline-block w-2.5 h-2.5 rounded-full bg-light-secondary"></span>
+        <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Local Backup Active</span>
+      </div>
+    </aside>
+
+    <div class="flex-1 min-w-0 flex flex-col">
+      <header class="bg-light-surface border-b border-light-outline-variant px-page-margin-desktop py-gutter-lg flex items-center justify-between gap-gutter-lg">
+        <div class="flex flex-col">
+          <h1 class="font-headline text-headline-lg text-light-on-surface" data-design-text-token="headline-lg">GST &amp; Reports</h1>
+          <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Dec 2026 • GSTR-1, GSTR-3B &amp; Profit Summary</p>
+        </div>
+
+        <div class="flex items-center gap-gutter-md">
+          <a href="../lock-desktop/SecureJlpLockDesktop.html" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-sm min-h-[40px] rounded bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-label text-label-lg hover:bg-light-surface-container-low">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">lock</span>
+            <span data-design-text-token="label-lg">Lock Vault</span>
+          </a>
+        </div>
+      </header>
+
+      <main class="p-page-margin-desktop max-w-[1200px] w-full flex flex-col gap-gutter-xl">
+
+        <!-- Summary Metrics -->
+        <section class="grid grid-cols-4 gap-gutter-lg">
+          <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-md text-light-on-surface-variant" data-design-text-token="label-md">Output GST (Sales)</span>
+            <span class="font-headline text-headline-lg text-light-secondary tabular-nums" data-design-text-token="headline-lg">₹ 21,420</span>
+            <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">On ₹ 1,19,000 sales</span>
+          </div>
+          <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-md text-light-on-surface-variant" data-design-text-token="label-md">Input Tax Credit (ITC)</span>
+            <span class="font-headline text-headline-lg text-light-on-surface tabular-nums" data-design-text-token="headline-lg">₹ 12,840</span>
+            <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">On ₹ 71,333 purchase</span>
+          </div>
+          <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-md text-light-on-surface-variant" data-design-text-token="label-md">Net GST Payable</span>
+            <span class="font-headline text-headline-lg text-light-primary tabular-nums" data-design-text-token="headline-lg">₹ 8,580</span>
+            <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">CGST ₹ 4,290 • SGST ₹ 4,290</span>
+          </div>
+          <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-md text-light-on-surface-variant" data-design-text-token="label-md">Net Profit (Dec)</span>
+            <span class="font-headline text-headline-lg text-light-secondary tabular-nums" data-design-text-token="headline-lg">₹ 48,900</span>
+            <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">After expenses &amp; tax</span>
+          </div>
+        </section>
+
+        <!-- GST & HSN Breakdown Table -->
+        <section class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md overflow-hidden">
+          <div class="px-gutter-lg py-gutter-md border-b border-light-outline-variant flex items-center justify-between gap-gutter-md">
+            <h2 class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">GST &amp; HSN Summary</h2>
+            <div class="flex items-center gap-gutter-xs">
+              <button type="button" class="px-gutter-md py-gutter-xs rounded-full bg-light-primary text-light-on-primary font-label text-label-md">Dec 2026</button>
+              <button type="button" class="px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-low border border-light-outline-variant text-light-on-surface-variant font-label text-label-md">Q3 FY26-27</button>
+              <button type="button" class="px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-low border border-light-outline-variant text-light-on-surface-variant font-label text-label-md">FY 2026-27</button>
+            </div>
+          </div>
+
+          <div class="divide-y divide-light-outline-variant">
+            <div class="px-gutter-lg py-gutter-sm bg-light-surface-container-low grid grid-cols-12 gap-gutter-md font-label text-label-md text-light-on-surface-variant">
+              <div class="col-span-5">Report / HSN Category</div>
+              <div class="col-span-2 text-right">Taxable Value</div>
+              <div class="col-span-2 text-right">GST Rate</div>
+              <div class="col-span-3 text-right">Tax Amount</div>
+            </div>
+
+            <div class="px-gutter-lg py-gutter-md grid grid-cols-12 gap-gutter-md items-center">
+              <div class="col-span-5 flex flex-col">
+                <span class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">CCTV Cameras (HSN 8525)</span>
+                <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">2MP Dome &amp; 4MP Bullet • 26 units</span>
+              </div>
+              <div class="col-span-2 text-right font-mono text-mono-md text-light-on-surface tabular-nums" data-design-text-token="mono-md">₹ 64,200</div>
+              <div class="col-span-2 text-right font-mono text-mono-md text-light-on-surface-variant tabular-nums" data-design-text-token="mono-md">18%</div>
+              <div class="col-span-3 text-right font-mono text-mono-md text-light-secondary tabular-nums" data-design-text-token="mono-md">₹ 11,556</div>
+            </div>
+
+            <div class="px-gutter-lg py-gutter-md grid grid-cols-12 gap-gutter-md items-center">
+              <div class="col-span-5 flex flex-col">
+                <span class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">HD DVR / NVR Units (HSN 8521)</span>
+                <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">4-Ch &amp; 8-Ch Recorders • 12 units</span>
+              </div>
+              <div class="col-span-2 text-right font-mono text-mono-md text-light-on-surface tabular-nums" data-design-text-token="mono-md">₹ 40,800</div>
+              <div class="col-span-2 text-right font-mono text-mono-md text-light-on-surface-variant tabular-nums" data-design-text-token="mono-md">18%</div>
+              <div class="col-span-3 text-right font-mono text-mono-md text-light-secondary tabular-nums" data-design-text-token="mono-md">₹ 7,344</div>
+            </div>
+
+            <div class="px-gutter-lg py-gutter-md grid grid-cols-12 gap-gutter-md items-center">
+              <div class="col-span-5 flex flex-col">
+                <span class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Cat6 Cable &amp; BNC Accessories (HSN 8544)</span>
+                <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Networking &amp; Connectors • 10 kits</span>
+              </div>
+              <div class="col-span-2 text-right font-mono text-mono-md text-light-on-surface tabular-nums" data-design-text-token="mono-md">₹ 14,000</div>
+              <div class="col-span-2 text-right font-mono text-mono-md text-light-on-surface-variant tabular-nums" data-design-text-token="mono-md">18%</div>
+              <div class="col-span-3 text-right font-mono text-mono-md text-light-secondary tabular-nums" data-design-text-token="mono-md">₹ 2,520</div>
+            </div>
+          </div>
+        </section>
+
+      </main>
+    </div>
+
+  </div>
+
+
+</body></html>
