@@ -1,0 +1,1560 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="Secure JLP">
+  <meta name="theme-color" content="#973311">
+  <title>Secure JLP — Security System</title>
+  <link rel="apple-touch-icon" href="../../uploads/3d7b9835-cfad-494b-8a5b-dc89821baecb-61ad76.png">
+  <link rel="icon" type="image/png" href="../../uploads/3d7b9835-cfad-494b-8a5b-dc89821baecb-61ad76.png">
+  <link rel="manifest" href="../../manifest.webmanifest">
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#78350F',
+        'light-primary': '#973311',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#B84A27',
+        'light-on-primary-container': '#FFECE7',
+        'light-secondary': '#1D6A51',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#A7F2D2',
+        'light-on-secondary-container': '#257157',
+        'light-tertiary': '#005C7A',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#00769B',
+        'light-on-tertiary-container': '#E1F3FF',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FBF9F6',
+        'light-on-background': '#1B1C1A',
+        'light-surface': '#FBF9F6',
+        'light-surface-dim': '#DBDAD7',
+        'light-surface-bright': '#FBF9F6',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F5F3F0',
+        'light-surface-container': '#EFEEEB',
+        'light-surface-container-high': '#EAE8E5',
+        'light-surface-container-highest': '#E4E2DF',
+        'light-on-surface': '#1B1C1A',
+        'light-surface-variant': '#FCDCD3',
+        'light-on-surface-variant': '#57423C',
+        'light-outline': '#8B716A',
+        'light-outline-variant': '#DEC0B8',
+        'light-inverse-surface': '#30312F',
+        'light-inverse-on-surface': '#F2F0ED',
+        'light-inverse-primary': '#FFB59F',
+        'dark-primary': '#FFB59F',
+        'dark-on-primary': '#5E1600',
+        'dark-primary-container': '#B84A27',
+        'dark-on-primary-container': '#FFECE7',
+        'dark-secondary': '#8CD5B7',
+        'dark-on-secondary': '#003828',
+        'dark-secondary-container': '#005941',
+        'dark-on-secondary-container': '#85CEAF',
+        'dark-tertiary': '#7DD1FA',
+        'dark-on-tertiary': '#003547',
+        'dark-tertiary-container': '#00769B',
+        'dark-on-tertiary-container': '#E1F3FF',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#131412',
+        'dark-on-background': '#E4E2DF',
+        'dark-surface': '#131412',
+        'dark-surface-dim': '#131412',
+        'dark-surface-bright': '#393938',
+        'dark-surface-container-lowest': '#0E0E0D',
+        'dark-surface-container-low': '#1B1C1A',
+        'dark-surface-container': '#1F201E',
+        'dark-surface-container-high': '#2A2A28',
+        'dark-surface-container-highest': '#343533',
+        'dark-on-surface': '#E4E2DF',
+        'dark-surface-variant': '#57423C',
+        'dark-on-surface-variant': '#DEC0B8',
+        'dark-outline': '#A68B83',
+        'dark-outline-variant': '#57423C',
+        'dark-inverse-surface': '#E4E2DF',
+        'dark-inverse-on-surface': '#30312F',
+        'dark-inverse-primary': '#A53C1A',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '16px',
+        'page-margin-desktop': '24px',
+      },
+      fontFamily: {
+        'display': ['"Outfit"', 'sans-serif'],
+        'headline': ['"Outfit"', 'sans-serif'],
+        'title': ['"Outfit"', 'sans-serif'],
+        'body': ['"Commissioner"', 'sans-serif'],
+        'label': ['"Commissioner"', 'sans-serif'],
+        'mono': ['"Geist Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'mono-lg': ['20px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Commissioner:wght@400;500;600;700&amp;family=Geist+Mono:wght@400;500;600&amp;family=Outfit:wght@500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div id="app-shell" class="min-h-[884px] w-full max-w-[390px] mx-auto bg-light-surface flex flex-col" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Top Security Bar -->
+    <header class="sticky top-0 z-20 bg-light-surface border-b border-light-outline-variant px-page-margin py-gutter-md flex items-center justify-between gap-gutter-sm">
+      <button type="button" data-nav="home" class="flex items-center gap-gutter-sm text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary rounded">
+        <img src="https://lh3.googleusercontent.com/aida/ALJJyrCj2fbtFdQSz43GbxhZVcfCFN3cThEtllcuXyaq_4vv7l7VnsrXkD1m-zfbkOeucmhrcSorfpcKBA7OckyV5-feihBMy0FwRdVRGbMUnyIYgKiLyTeW_-PBJ6-Dl3uz86vEEtCmOi6D-Ag3aSlnXNG34VWs4NyHQQ3775lgWmJ6JIerkSr4oc3RUS2BKbHvdxuekZx7n4d-x71n2GPPxsrxa3sDTugW3_ZktKaPmK_-ghd2Y_trOqbxWQ" alt="Secure JLP Security System logo" class="w-9 h-9 rounded-full object-cover border border-light-outline-variant">
+        <div class="flex flex-col">
+          <span class="font-headline text-title-md text-light-on-surface leading-tight" data-design-text-token="title-md">Secure JLP</span>
+          <span id="header-owner-phone" class="font-body text-body-sm text-light-on-surface-variant tabular-nums" data-design-text-token="body-sm">8874633709</span>
+        </div>
+      </button>
+
+      <div class="flex items-center gap-gutter-sm">
+        <button type="button" data-nav="reports" data-component-id="badge-status" data-component-type="badge" data-component-variant="status" aria-label="Open GST and Reports" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-light-tertiary-container text-light-on-tertiary-container font-label text-label-md hover:opacity-90 transition-opacity duration-state-change">
+          <span class="material-symbols-outlined text-[14px]" aria-hidden="true">verified_user</span>
+          <span data-design-text-token="label-md">Vault</span>
+        </button>
+
+        <button id="btn-open-lock" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Login or Lock personal vault" class="inline-flex items-center justify-center w-10 h-10 rounded bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface transition-colors duration-state-change ease-state-change hover:bg-light-surface-container-low focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">lock</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Toast Notification -->
+    <div id="app-toast" role="status" aria-live="polite" class="hidden sticky top-16 z-30 mx-page-margin mt-gutter-sm px-gutter-md py-gutter-sm rounded bg-light-secondary-container text-light-on-secondary-container border border-light-outline-variant font-label text-label-md flex items-center justify-between gap-gutter-sm">
+      <span id="app-toast-text">Saved</span>
+      <button type="button" id="app-toast-copy" class="hidden px-gutter-sm py-gutter-xs rounded bg-light-surface-container-lowest text-light-on-surface font-label text-label-md">Copy Bill</button>
+    </div>
+
+    <!-- Main Scrollable Content -->
+    <main class="flex-1 px-page-margin py-gutter-lg pb-24 flex flex-col gap-gutter-xl">
+
+      <!-- ==================== VIEW: HOME ==================== -->
+      <div id="view-home" data-view="home" class="flex flex-col gap-gutter-xl">
+        <section aria-label="Cash and Ledger Summary" class="flex flex-col gap-gutter-md">
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-sm">
+            <header class="flex items-center justify-between gap-gutter-sm">
+              <h1 class="font-label text-label-md text-light-on-surface-variant" data-design-text-token="label-md">Total Cash &amp; Bank</h1>
+              <span id="home-today-sale" class="font-label text-label-md text-light-secondary tabular-nums" data-design-text-token="label-md">Today Sale: ₹ 18,450</span>
+            </header>
+            <div class="flex flex-col gap-gutter-xs">
+              <p id="home-total-cash-bank" class="font-display text-display-lg-mobile text-light-on-surface tabular-nums" data-design-text-token="display-lg-mobile">₹ 1,42,850</p>
+              <p id="home-cash-bank-split" class="font-body text-body-sm text-light-on-surface-variant tabular-nums" data-design-text-token="body-sm">Cash ₹ 28,400 • Bank ₹ 1,14,450</p>
+            </div>
+          </article>
+
+          <div class="grid grid-cols-2 gap-gutter-md items-stretch">
+            <button type="button" data-nav="khata" data-khata-filter="lena" data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full text-left bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-sm hover:bg-light-surface-container-low transition-colors duration-state-change">
+              <div class="flex items-center justify-between gap-gutter-xs w-full">
+                <h2 class="font-label text-label-md text-light-on-surface-variant" data-design-text-token="label-md">To Collect</h2>
+                <span class="material-symbols-outlined text-[18px] text-light-secondary" aria-hidden="true">south_west</span>
+              </div>
+              <div class="flex flex-col gap-gutter-xs">
+                <p id="home-to-collect" class="font-mono text-mono-lg text-light-secondary tabular-nums" data-design-text-token="mono-lg">₹ 48,250</p>
+                <p id="home-collect-count" class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">From 6 parties</p>
+              </div>
+            </button>
+
+            <button type="button" data-nav="khata" data-khata-filter="dena" data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full text-left bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-sm hover:bg-light-surface-container-low transition-colors duration-state-change">
+              <div class="flex items-center justify-between gap-gutter-xs w-full">
+                <h2 class="font-label text-label-md text-light-on-surface-variant" data-design-text-token="label-md">To Pay</h2>
+                <span class="material-symbols-outlined text-[18px] text-light-error" aria-hidden="true">north_east</span>
+              </div>
+              <div class="flex flex-col gap-gutter-xs">
+                <p id="home-to-pay" class="font-mono text-mono-lg text-light-error tabular-nums" data-design-text-token="mono-lg">₹ 19,600</p>
+                <p id="home-pay-count" class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">To 3 suppliers</p>
+              </div>
+            </button>
+          </div>
+        </section>
+
+        <!-- 2x2 Quick Actions -->
+        <section aria-label="Quick Actions" class="flex flex-col gap-gutter-md">
+          <div class="flex items-center justify-between gap-gutter-sm">
+            <h2 class="font-headline text-title-md text-light-on-surface" data-design-text-token="title-md">Quick Actions</h2>
+            <button type="button" data-nav="reports" class="font-label text-label-md text-light-primary hover:underline">
+              <span data-design-text-token="label-md">GST &amp; Reports →</span>
+            </button>
+          </div>
+          <div class="grid grid-cols-2 gap-gutter-md items-stretch">
+            <button type="button" data-nav="billing" data-bill-mode="sale" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="h-full text-left bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-sm transition-colors duration-state-change ease-state-change hover:bg-light-surface-container-low focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+              <div class="w-9 h-9 rounded bg-light-surface-variant text-light-primary flex items-center justify-center">
+                <span class="material-symbols-outlined text-[20px]" aria-hidden="true">receipt_long</span>
+              </div>
+              <div class="flex flex-col">
+                <h3 class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">New Sale Bill</h3>
+                <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Official templates &amp; WA</p>
+              </div>
+            </button>
+
+            <button type="button" data-nav="billing" data-bill-mode="purchase" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="h-full text-left bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-sm transition-colors duration-state-change ease-state-change hover:bg-light-surface-container-low focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+              <div class="w-9 h-9 rounded bg-light-surface-container text-light-on-surface flex items-center justify-center">
+                <span class="material-symbols-outlined text-[20px]" aria-hidden="true">shopping_bag</span>
+              </div>
+              <div class="flex flex-col">
+                <h3 class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Add Purchase</h3>
+                <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Supplier bill entry</p>
+              </div>
+            </button>
+
+            <button type="button" data-nav="khata" data-khata-filter="all" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="h-full text-left bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-sm transition-colors duration-state-change ease-state-change hover:bg-light-surface-container-low focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+              <div class="w-9 h-9 rounded bg-light-secondary-container text-light-on-secondary-container flex items-center justify-center">
+                <span class="material-symbols-outlined text-[20px]" aria-hidden="true">account_balance_wallet</span>
+              </div>
+              <div class="flex flex-col">
+                <h3 class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Party Khata</h3>
+                <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Udhar &amp; payments</p>
+              </div>
+            </button>
+
+            <button type="button" data-nav="stock" data-stock-filter="all" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="h-full text-left bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-sm transition-colors duration-state-change ease-state-change hover:bg-light-surface-container-low focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+              <div class="w-9 h-9 rounded bg-light-error-container text-light-on-error-container flex items-center justify-center">
+                <span class="material-symbols-outlined text-[20px]" aria-hidden="true">inventory_2</span>
+              </div>
+              <div class="flex flex-col">
+                <h3 class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Stock Check</h3>
+                <p id="home-stock-summary" class="font-body text-body-sm text-light-on-surface-variant tabular-nums" data-design-text-token="body-sm">142 items • 3 low</p>
+              </div>
+            </button>
+          </div>
+        </section>
+
+        <!-- Low Stock Alert -->
+        <section aria-label="Stock Alerts">
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-md">
+            <header class="flex items-center justify-between gap-gutter-sm">
+              <div class="flex flex-col">
+                <h2 class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Low Stock Alert</h2>
+                <p id="home-low-stock-subtitle" class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">3 items below minimum qty</p>
+              </div>
+              <span data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" role="status" class="inline-flex items-center justify-center min-w-[24px] h-[24px] px-gutter-sm rounded-full bg-light-error-container text-light-on-error-container font-label text-label-md tabular-nums">
+                <span id="home-low-stock-badge" data-design-text-token="label-md">3</span>
+              </span>
+            </header>
+            <p id="home-low-stock-names" class="font-body text-body-md text-light-on-surface" data-design-text-token="body-md">4-Ch HD DVR / NVR (2 left), Cat6 Cable + BNC Kit (3 left), 2MP Dome CCTV Camera (4 left)</p>
+            <footer class="flex items-center justify-end pt-gutter-sm border-t border-light-outline-variant">
+              <button type="button" data-nav="stock" data-stock-filter="low" class="px-gutter-md py-gutter-xs rounded bg-light-surface-container-low text-light-on-surface font-label text-label-md hover:bg-light-surface-container">
+                <span data-design-text-token="label-md">Review Stock</span>
+              </button>
+            </footer>
+          </article>
+        </section>
+
+        <!-- Transaction History -->
+        <section aria-label="Transaction History" class="flex flex-col gap-gutter-md">
+          <div class="flex items-center justify-between gap-gutter-sm">
+            <h2 class="font-headline text-title-md text-light-on-surface" data-design-text-token="title-md">Transaction History</h2>
+            <span id="tx-count" class="font-body text-body-sm text-light-on-surface-variant tabular-nums" data-design-text-token="body-sm">6 entries</span>
+          </div>
+
+          <div role="tablist" aria-label="Filter transactions" class="flex items-center gap-gutter-xs overflow-x-auto pb-gutter-xs">
+            <button type="button" role="tab" aria-selected="true" data-filter="all" class="tx-filter-btn shrink-0 px-gutter-md py-gutter-xs rounded-full bg-light-primary text-light-on-primary font-label text-label-md transition-colors duration-state-change">All</button>
+            <button type="button" role="tab" aria-selected="false" data-filter="sale" class="tx-filter-btn shrink-0 px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-low border border-light-outline-variant text-light-on-surface-variant font-label text-label-md transition-colors duration-state-change hover:bg-light-surface-container">Sales</button>
+            <button type="button" role="tab" aria-selected="false" data-filter="purchase" class="tx-filter-btn shrink-0 px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-low border border-light-outline-variant text-light-on-surface-variant font-label text-label-md transition-colors duration-state-change hover:bg-light-surface-container">Purchase</button>
+            <button type="button" role="tab" aria-selected="false" data-filter="payment" class="tx-filter-btn shrink-0 px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-low border border-light-outline-variant text-light-on-surface-variant font-label text-label-md transition-colors duration-state-change hover:bg-light-surface-container">Payments</button>
+            <button type="button" role="tab" aria-selected="false" data-filter="due" class="tx-filter-btn shrink-0 px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-low border border-light-outline-variant text-light-on-surface-variant font-label text-label-md transition-colors duration-state-change hover:bg-light-surface-container">Due</button>
+          </div>
+
+          <ul id="tx-list" data-component-id="list-two-line" data-component-type="list" data-component-variant="two-line" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md divide-y divide-light-outline-variant">
+            <li data-tx-type="sale" data-tx-status="paid" class="tx-row px-gutter-lg py-gutter-md flex items-center justify-between gap-gutter-md">
+              <div class="flex flex-col">
+                <span class="font-title text-title-md text-light-on-surface">Sharma General Store</span>
+                <span class="font-body text-body-sm text-light-on-surface-variant">Sale Bill #JLP-104 • Today, 10:45 AM</span>
+              </div>
+              <div class="flex flex-col items-end gap-gutter-xs">
+                <span class="font-mono text-mono-md text-light-secondary tabular-nums">+ ₹ 4,850</span>
+                <span class="inline-flex items-center px-gutter-sm py-gutter-xs rounded-full bg-light-secondary-container text-light-on-secondary-container font-label text-label-md">Paid</span>
+              </div>
+            </li>
+          </ul>
+        </section>
+      </div>
+
+      <!-- ==================== VIEW: BILLING ==================== -->
+      <div id="view-billing" data-view="billing" class="hidden flex flex-col gap-gutter-lg">
+        <!-- Invoice Brand Header with Logo, Phone & UPI -->
+        <section aria-label="Invoice Header" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg flex items-center gap-gutter-md">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrCj2fbtFdQSz43GbxhZVcfCFN3cThEtllcuXyaq_4vv7l7VnsrXkD1m-zfbkOeucmhrcSorfpcKBA7OckyV5-feihBMy0FwRdVRGbMUnyIYgKiLyTeW_-PBJ6-Dl3uz86vEEtCmOi6D-Ag3aSlnXNG34VWs4NyHQQ3775lgWmJ6JIerkSr4oc3RUS2BKbHvdxuekZx7n4d-x71n2GPPxsrxa3sDTugW3_ZktKaPmK_-ghd2Y_trOqbxWQ" alt="Secure JLP Security System logo" class="w-14 h-14 shrink-0 rounded-full object-cover border border-light-outline-variant">
+          <div class="flex flex-col gap-gutter-xs min-w-0">
+            <h1 class="font-headline text-title-md text-light-on-surface leading-tight">SECURE JLP SECURITY SYSTEM</h1>
+            <p class="font-body text-body-sm text-light-on-surface-variant">Ph: 8874633709 • CCTV &amp; Networking</p>
+            <p class="font-mono text-mono-sm text-light-primary tabular-nums truncate">UPI: qasim.mohd33@ybl</p>
+          </div>
+        </section>
+
+        <!-- Bill Mode (Sale / Purchase) & Tax Mode (GST / Cash) -->
+        <section aria-label="Invoice Details" class="flex flex-col gap-gutter-md">
+          <div class="grid grid-cols-2 gap-gutter-xs bg-light-surface-container-low border border-light-outline-variant rounded p-gutter-xs">
+            <button type="button" id="bill-kind-sale" class="py-gutter-xs rounded bg-light-primary text-light-on-primary font-label text-label-md">Sale Bill</button>
+            <button type="button" id="bill-kind-purchase" class="py-gutter-xs rounded text-light-on-surface-variant font-label text-label-md">Purchase Bill</button>
+          </div>
+
+          <div class="flex items-center justify-between gap-gutter-sm">
+            <div class="flex flex-col">
+              <h2 id="bill-heading" class="font-headline text-headline-md text-light-on-surface">Sale Bill</h2>
+              <span id="bill-number-label" class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">#JLP-105 • Today</span>
+            </div>
+            <div role="tablist" aria-label="Bill type" class="inline-flex rounded-full bg-light-surface-container-low border border-light-outline-variant p-gutter-xs gap-gutter-xs">
+              <button type="button" role="tab" id="bill-tax-gst" aria-selected="true" class="px-gutter-md py-gutter-xs rounded-full bg-light-primary text-light-on-primary font-label text-label-md">GST</button>
+              <button type="button" role="tab" id="bill-tax-cash" aria-selected="false" class="px-gutter-md py-gutter-xs rounded-full text-light-on-surface-variant font-label text-label-md">Cash</button>
+            </div>
+          </div>
+
+          <!-- Custom Customer Name & WhatsApp Number Card -->
+          <article class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-sm">
+            <div class="flex items-center justify-between gap-gutter-sm">
+              <span class="font-label text-label-md text-light-on-surface-variant">Customer / Party Details</span>
+              <button type="button" id="btn-bill-pick-party" class="font-label text-label-md text-light-primary hover:underline">Pick Saved Party</button>
+            </div>
+            <div id="bill-party-picker" class="hidden">
+              <select id="bill-party-select" class="w-full rounded border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface font-body text-body-md"></select>
+            </div>
+            <input id="bill-customer-name" type="text" value placeholder="Customer ka naam likhein..." class="w-full rounded border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface font-body text-body-md">
+            <input id="bill-customer-phone" type="tel" value placeholder="Customer WhatsApp No. (10 digit)" class="w-full rounded border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface font-mono text-mono-md">
+          </article>
+        </section>
+
+        <!-- Bill Line Items (Add & Edit) -->
+        <section aria-label="Bill Items" class="flex flex-col gap-gutter-md">
+          <div class="flex items-center justify-between gap-gutter-sm">
+            <h2 id="bill-items-heading" class="font-headline text-title-md text-light-on-surface">Items (3)</h2>
+            <button type="button" id="btn-bill-toggle-add" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded bg-light-surface-variant text-light-primary font-label text-label-md">
+              <span class="material-symbols-outlined text-[16px]" aria-hidden="true">add</span>
+              <span>Add Item</span>
+            </button>
+          </div>
+
+          <!-- Add / Edit Item Form -->
+          <div id="bill-add-form" class="hidden bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-sm">
+            <div class="flex items-center justify-between">
+              <span id="bill-form-title" class="font-title text-title-md text-light-on-surface">Add / Edit Saman</span>
+              <button type="button" id="btn-bill-cancel-item" class="font-label text-label-md text-light-on-surface-variant">Close</button>
+            </div>
+            <label for="bill-catalog-select" class="font-label text-label-md text-light-on-surface-variant">Stock se chunein (ya neeche khud likhein)</label>
+            <select id="bill-catalog-select" class="w-full rounded border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface font-body text-body-md"></select>
+            <input id="bill-custom-name" type="text" placeholder="Saman ka naam (e.g. 4MP Camera)" class="w-full rounded border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface font-body text-body-md">
+            <div class="grid grid-cols-2 gap-gutter-sm">
+              <div>
+                <label for="bill-custom-qty" class="font-label text-label-md text-light-on-surface-variant">Qty</label>
+                <input id="bill-custom-qty" type="number" min="1" value="1" class="w-full rounded border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface font-mono text-mono-md">
+              </div>
+              <div>
+                <label for="bill-custom-rate" class="font-label text-label-md text-light-on-surface-variant">Rate ₹</label>
+                <input id="bill-custom-rate" type="number" min="0" value="1250" class="w-full rounded border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface font-mono text-mono-md">
+              </div>
+            </div>
+            <div class="flex items-center justify-end gap-gutter-sm pt-gutter-xs">
+              <button type="button" id="btn-bill-delete-item" class="hidden px-gutter-md py-gutter-xs rounded bg-light-error-container text-light-on-error-container font-label text-label-md">Delete</button>
+              <button type="button" id="btn-bill-confirm-item" class="px-gutter-lg py-gutter-xs rounded bg-light-primary text-light-on-primary font-label text-label-md">Save Item</button>
+            </div>
+          </div>
+
+          <ul id="bill-items-list" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md divide-y divide-light-outline-variant"></ul>
+        </section>
+
+        <!-- Official Bill Templates Switcher & Preview -->
+        <section aria-label="Official Bill Templates" class="flex flex-col gap-gutter-sm">
+          <div class="flex items-center justify-between gap-gutter-sm">
+            <h2 class="font-headline text-title-md text-light-on-surface">Official Bill Template</h2>
+            <button type="button" id="btn-toggle-preview" class="font-label text-label-md text-light-primary hover:underline">Show / Hide Preview</button>
+          </div>
+          <div role="tablist" aria-label="Select bill template" class="flex items-center gap-gutter-xs overflow-x-auto pb-gutter-xs">
+            <button type="button" data-tpl="classic" class="bill-tpl-btn shrink-0 px-gutter-md py-gutter-xs rounded-full bg-light-primary text-light-on-primary font-label text-label-md">Classic GST</button>
+            <button type="button" data-tpl="terracotta" class="bill-tpl-btn shrink-0 px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-low border border-light-outline-variant text-light-on-surface-variant font-label text-label-md">Terracotta Pro</button>
+            <button type="button" data-tpl="thermal" class="bill-tpl-btn shrink-0 px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-low border border-light-outline-variant text-light-on-surface-variant font-label text-label-md">Thermal 80mm</button>
+            <button type="button" data-tpl="quotation" class="bill-tpl-btn shrink-0 px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-low border border-light-outline-variant text-light-on-surface-variant font-label text-label-md">Quotation</button>
+          </div>
+
+          <div id="official-bill-preview" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-sm"></div>
+        </section>
+
+        <!-- Totals, Payment Mode & Direct WhatsApp Send -->
+        <section aria-label="Bill Summary" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-md">
+          <div class="flex flex-col gap-gutter-xs">
+            <div class="flex items-center justify-between">
+              <span class="font-body text-body-md text-light-on-surface-variant">Subtotal</span>
+              <span id="bill-subtotal" class="font-mono text-mono-md text-light-on-surface tabular-nums">₹ 9,850</span>
+            </div>
+            <div class="flex items-center justify-between">
+              <span id="bill-gst-label" class="font-body text-body-md text-light-on-surface-variant">CGST + SGST (18%)</span>
+              <span id="bill-gst-amount" class="font-mono text-mono-md text-light-on-surface tabular-nums">₹ 1,773</span>
+            </div>
+          </div>
+
+          <div class="pt-gutter-sm border-t border-light-outline-variant flex items-center justify-between">
+            <span class="font-headline text-title-md text-light-on-surface">Grand Total</span>
+            <span id="bill-grand-total" class="font-display text-display-lg-mobile text-light-primary tabular-nums">₹ 11,623</span>
+          </div>
+
+          <div class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-md text-light-on-surface-variant">Payment Mode</span>
+            <div class="grid grid-cols-3 gap-gutter-xs">
+              <button type="button" data-pay-mode="Cash" class="bill-pay-btn py-gutter-xs rounded bg-light-secondary-container text-light-on-secondary-container font-label text-label-md">Cash</button>
+              <button type="button" data-pay-mode="UPI" class="bill-pay-btn py-gutter-xs rounded bg-light-surface-container-low border border-light-outline-variant text-light-on-surface-variant font-label text-label-md">UPI</button>
+              <button type="button" data-pay-mode="Udhar" class="bill-pay-btn py-gutter-xs rounded bg-light-surface-container-low border border-light-outline-variant text-light-on-surface-variant font-label text-label-md">Udhar</button>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-2 gap-gutter-sm">
+            <button id="btn-save-bill" type="button" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-gutter-sm min-h-[44px] rounded bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-light-primary-container">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">check_circle</span>
+              <span>Save Bill</span>
+            </button>
+
+            <a id="btn-whatsapp-bill" href="https://wa.me/919811245092" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-gutter-sm min-h-[44px] rounded bg-light-secondary text-light-on-secondary font-label text-label-lg hover:opacity-90">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">send</span>
+              <span>WhatsApp</span>
+            </a>
+          </div>
+        </section>
+      </div>
+
+      <!-- ==================== VIEW: KHATA ==================== -->
+      <div id="view-khata" data-view="khata" class="hidden flex flex-col gap-gutter-lg">
+        <section aria-label="Khata Balances" class="flex flex-col gap-gutter-md">
+          <div class="flex items-center justify-between gap-gutter-sm">
+            <h1 class="font-headline text-headline-md text-light-on-surface">Party Khata</h1>
+            <button type="button" id="btn-khata-toggle-add" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded bg-light-primary text-light-on-primary font-label text-label-md">
+              <span class="material-symbols-outlined text-[16px]" aria-hidden="true">person_add</span>
+              <span>Add Party</span>
+            </button>
+          </div>
+
+          <div id="khata-add-form" class="hidden bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-sm">
+            <input id="khata-new-name" type="text" placeholder="Party / Shop Name" class="w-full rounded border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface font-body text-body-md">
+            <div class="grid grid-cols-2 gap-gutter-sm">
+              <input id="khata-new-phone" type="tel" placeholder="Phone Number" class="w-full rounded border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface font-mono text-mono-md">
+              <select id="khata-new-type" class="w-full rounded border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface font-body text-body-md">
+                <option value="lena">Customer (Lena Hai)</option>
+                <option value="dena">Supplier (Dena Hai)</option>
+              </select>
+            </div>
+            <input id="khata-new-opening" type="number" min="0" value="0" placeholder="Opening Balance ₹" class="w-full rounded border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface font-mono text-mono-md">
+            <div class="flex items-center justify-end gap-gutter-sm">
+              <button type="button" id="btn-khata-cancel-add" class="px-gutter-md py-gutter-xs rounded bg-light-surface-container-low text-light-on-surface-variant font-label text-label-md">Cancel</button>
+              <button type="button" id="btn-khata-save-party" class="px-gutter-md py-gutter-xs rounded bg-light-primary text-light-on-primary font-label text-label-md">Save Party</button>
+            </div>
+          </div>
+
+          <div id="khata-entry-form" class="hidden bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-sm">
+            <div class="flex items-center justify-between">
+              <span id="khata-entry-party-label" class="font-title text-title-md text-light-on-surface">Party Entry</span>
+              <button type="button" id="btn-khata-close-entry" class="font-label text-label-md text-light-on-surface-variant">Close</button>
+            </div>
+            <input id="khata-entry-amount" type="number" min="1" placeholder="Amount ₹" class="w-full rounded border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface font-mono text-mono-md">
+            <div class="grid grid-cols-2 gap-gutter-sm">
+              <button type="button" id="btn-khata-got" class="py-gutter-xs rounded bg-light-secondary-container text-light-on-secondary-container font-label text-label-md">Got Payment (Jama)</button>
+              <button type="button" id="btn-khata-gave" class="py-gutter-xs rounded bg-light-error-container text-light-on-error-container font-label text-label-md">Gave Udhar (Baki)</button>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-2 gap-gutter-md items-stretch">
+            <article class="h-full bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-md text-light-on-surface-variant">To Collect</span>
+              <span id="khata-total-collect" class="font-mono text-mono-lg text-light-secondary tabular-nums">₹ 48,250</span>
+              <span id="khata-count-collect" class="font-body text-body-sm text-light-on-surface-variant">6 customers</span>
+            </article>
+            <article class="h-full bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-md text-light-on-surface-variant">To Pay</span>
+              <span id="khata-total-pay" class="font-mono text-mono-lg text-light-error tabular-nums">₹ 19,600</span>
+              <span id="khata-count-pay" class="font-body text-body-sm text-light-on-surface-variant">3 suppliers</span>
+            </article>
+          </div>
+        </section>
+
+        <input id="khata-search" type="search" placeholder="Search party name..." class="w-full rounded border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface font-body text-body-md">
+
+        <div role="tablist" aria-label="Filter parties" class="flex items-center gap-gutter-xs overflow-x-auto">
+          <button type="button" role="tab" data-khata-tab="all" aria-selected="true" class="khata-tab-btn shrink-0 px-gutter-md py-gutter-xs rounded-full bg-light-primary text-light-on-primary font-label text-label-md">All</button>
+          <button type="button" role="tab" data-khata-tab="lena" aria-selected="false" class="khata-tab-btn shrink-0 px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-low border border-light-outline-variant text-light-on-surface-variant font-label text-label-md">Lena Hai</button>
+          <button type="button" role="tab" data-khata-tab="dena" aria-selected="false" class="khata-tab-btn shrink-0 px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-low border border-light-outline-variant text-light-on-surface-variant font-label text-label-md">Dena Hai</button>
+          <button type="button" role="tab" data-khata-tab="settled" aria-selected="false" class="khata-tab-btn shrink-0 px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-low border border-light-outline-variant text-light-on-surface-variant font-label text-label-md">Settled</button>
+        </div>
+
+        <ul id="khata-list" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md divide-y divide-light-outline-variant"></ul>
+      </div>
+
+      <!-- ==================== VIEW: STOCK ==================== -->
+      <div id="view-stock" data-view="stock" class="hidden flex flex-col gap-gutter-lg">
+        <section aria-label="Stock Overview" class="flex flex-col gap-gutter-md">
+          <div class="flex items-center justify-between gap-gutter-sm">
+            <h1 class="font-headline text-headline-md text-light-on-surface">Stock &amp; Inventory</h1>
+            <button type="button" id="btn-stock-toggle-add" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded bg-light-primary text-light-on-primary font-label text-label-md">
+              <span class="material-symbols-outlined text-[16px]" aria-hidden="true">add</span>
+              <span>Add Item</span>
+            </button>
+          </div>
+
+          <!-- Add / Edit Stock Form -->
+          <div id="stock-add-form" class="hidden bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-sm">
+            <span id="stock-form-title" class="font-title text-title-md text-light-on-surface">Add / Edit Stock Item</span>
+            <input id="stock-new-name" type="text" placeholder="Saman ka naam (e.g. 8-Ch HD DVR)" class="w-full rounded border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface font-body text-body-md">
+            <div class="grid grid-cols-2 gap-gutter-sm">
+              <select id="stock-new-cat" class="w-full rounded border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface font-body text-body-md">
+                <option value="CCTV">CCTV</option>
+                <option value="Networking">Networking</option>
+              </select>
+              <input id="stock-new-qty" type="number" min="0" value="5" placeholder="Qty" class="w-full rounded border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface font-mono text-mono-md">
+            </div>
+            <div class="grid grid-cols-2 gap-gutter-sm">
+              <input id="stock-new-sale" type="number" min="0" placeholder="Sale Rate ₹" class="w-full rounded border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface font-mono text-mono-md">
+              <input id="stock-new-pur" type="number" min="0" placeholder="Purchase Rate ₹" class="w-full rounded border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface font-mono text-mono-md">
+            </div>
+            <div class="flex items-center justify-end gap-gutter-sm">
+              <button type="button" id="btn-stock-cancel-add" class="px-gutter-md py-gutter-xs rounded bg-light-surface-container-low text-light-on-surface-variant font-label text-label-md">Cancel</button>
+              <button type="button" id="btn-stock-save-item" class="px-gutter-md py-gutter-xs rounded bg-light-primary text-light-on-primary font-label text-label-md">Save Item</button>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-2 gap-gutter-md items-stretch">
+            <article class="h-full bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-md text-light-on-surface-variant">Stock Value</span>
+              <span id="stock-total-value" class="font-mono text-mono-lg text-light-on-surface tabular-nums">₹ 2,84,500</span>
+              <span id="stock-active-count" class="font-body text-body-sm text-light-on-surface-variant">142 active items</span>
+            </article>
+            <article class="h-full bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-md text-light-on-surface-variant">Low Stock</span>
+              <span id="stock-low-count" class="font-mono text-mono-lg text-light-error tabular-nums">3 Items</span>
+              <span class="font-body text-body-sm text-light-on-surface-variant">Needs restock</span>
+            </article>
+          </div>
+        </section>
+
+        <input id="stock-search" type="search" placeholder="Search stock item..." class="w-full rounded border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface font-body text-body-md">
+
+        <div role="tablist" aria-label="Filter stock" class="flex items-center gap-gutter-xs overflow-x-auto">
+          <button type="button" role="tab" data-stock-tab="all" aria-selected="true" class="stock-tab-btn shrink-0 px-gutter-md py-gutter-xs rounded-full bg-light-primary text-light-on-primary font-label text-label-md">All</button>
+          <button type="button" role="tab" data-stock-tab="low" aria-selected="false" class="stock-tab-btn shrink-0 px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-low border border-light-outline-variant text-light-on-surface-variant font-label text-label-md">Low Stock</button>
+          <button type="button" role="tab" data-stock-tab="CCTV" aria-selected="false" class="stock-tab-btn shrink-0 px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-low border border-light-outline-variant text-light-on-surface-variant font-label text-label-md">CCTV</button>
+          <button type="button" role="tab" data-stock-tab="Networking" aria-selected="false" class="stock-tab-btn shrink-0 px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-low border border-light-outline-variant text-light-on-surface-variant font-label text-label-md">Networking</button>
+        </div>
+
+        <ul id="stock-list" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md divide-y divide-light-outline-variant"></ul>
+      </div>
+
+      <!-- ==================== VIEW: GST & REPORTS ==================== -->
+      <div id="view-reports" data-view="reports" class="hidden flex flex-col gap-gutter-lg">
+        <div class="flex items-center justify-between gap-gutter-sm">
+          <h1 class="font-headline text-headline-md text-light-on-surface">GST &amp; Reports</h1>
+          <button type="button" data-nav="home" class="px-gutter-md py-gutter-xs rounded bg-light-surface-container-low border border-light-outline-variant text-light-on-surface font-label text-label-md">← Home</button>
+        </div>
+
+        <!-- Account & Login Settings Card -->
+        <section class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-sm">
+          <h2 class="font-title text-title-md text-light-on-surface">Owner Login &amp; UPI Settings</h2>
+          <p class="font-body text-body-sm text-light-on-surface-variant">UPI ID: <span class="font-mono text-light-primary">qasim.mohd33@ybl</span></p>
+          <div class="grid grid-cols-2 gap-gutter-sm">
+            <div>
+              <label for="set-owner-phone" class="font-label text-label-md text-light-on-surface-variant">Login Mobile No.</label>
+              <input id="set-owner-phone" type="tel" value="8874633709" class="w-full rounded border-light-outline-variant bg-light-surface-container-lowest font-mono text-mono-md">
+            </div>
+            <div>
+              <label for="set-owner-pin" class="font-label text-label-md text-light-on-surface-variant">4-Digit PIN</label>
+              <input id="set-owner-pin" type="password" maxlength="4" value="1234" class="w-full rounded border-light-outline-variant bg-light-surface-container-lowest font-mono text-mono-md">
+            </div>
+          </div>
+          <div class="flex items-center justify-end gap-gutter-sm">
+            <button type="button" id="btn-save-login-settings" class="px-gutter-md py-gutter-xs rounded bg-light-primary text-light-on-primary font-label text-label-md">Update Login</button>
+          </div>
+        </section>
+
+        <div role="tablist" aria-label="Report period" class="flex items-center gap-gutter-xs overflow-x-auto pb-gutter-xs">
+          <button type="button" role="tab" data-report-period="dec" aria-selected="true" class="report-tab-btn shrink-0 px-gutter-md py-gutter-xs rounded-full bg-light-primary text-light-on-primary font-label text-label-md">Dec 2026</button>
+          <button type="button" role="tab" data-report-period="q3" aria-selected="false" class="report-tab-btn shrink-0 px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-low border border-light-outline-variant text-light-on-surface-variant font-label text-label-md">Q3 FY26-27</button>
+          <button type="button" role="tab" data-report-period="fy" aria-selected="false" class="report-tab-btn shrink-0 px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-low border border-light-outline-variant text-light-on-surface-variant font-label text-label-md">FY 2026-27</button>
+        </div>
+
+        <section aria-label="Net GST Payable" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-xs">
+          <div class="flex items-center justify-between gap-gutter-sm">
+            <span class="font-label text-label-md text-light-on-surface-variant">Net GST Payable</span>
+            <span id="rep-profit" class="font-label text-label-md text-light-secondary tabular-nums">Profit: ₹ 48,900</span>
+          </div>
+          <div id="rep-net-gst" class="font-headline text-display-lg-mobile text-light-on-surface tabular-nums">₹ 8,580</div>
+          <p id="rep-gst-split" class="font-body text-body-sm text-light-on-surface-variant tabular-nums">Output ₹ 21,420 • Input ITC ₹ 12,840</p>
+        </section>
+
+        <section class="grid grid-cols-2 gap-gutter-md">
+          <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-md flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-md text-light-on-surface-variant">Total Sales</span>
+            <span id="rep-sales" class="font-mono text-mono-lg text-light-secondary tabular-nums">₹ 1,19,000</span>
+            <span class="font-body text-body-sm text-light-on-surface-variant">18% GST</span>
+          </div>
+          <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-md flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-md text-light-on-surface-variant">Total Purchase</span>
+            <span id="rep-purchase" class="font-mono text-mono-lg text-light-on-surface tabular-nums">₹ 71,333</span>
+            <span class="font-body text-body-sm text-light-on-surface-variant">ITC Claimable</span>
+          </div>
+        </section>
+
+        <div class="pt-gutter-md border-t border-light-outline-variant flex items-center justify-between">
+          <span class="font-body text-body-sm text-light-on-surface-variant">Auto-saved locally on device</span>
+          <button type="button" id="btn-reset-demo" class="px-gutter-md py-gutter-xs rounded bg-light-error-container text-light-on-error-container font-label text-label-md">Reset Demo Data</button>
+        </div>
+      </div>
+
+    </main>
+
+    <!-- Bottom Navigation Bar -->
+    <nav aria-label="Primary Navigation" class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[390px] z-30 bg-light-surface-container-lowest border-t border-light-outline-variant px-gutter-sm py-gutter-sm grid grid-cols-4 gap-gutter-xs">
+      <button type="button" data-nav="home" aria-current="page" class="bottom-nav-btn flex flex-col items-center justify-center gap-gutter-xs py-gutter-xs rounded text-light-primary bg-light-surface-variant">
+        <span class="material-symbols-outlined text-[20px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">dashboard</span>
+        <span class="font-label text-label-md">Home</span>
+      </button>
+      <button type="button" data-nav="billing" class="bottom-nav-btn flex flex-col items-center justify-center gap-gutter-xs py-gutter-xs rounded text-light-on-surface-variant hover:text-light-on-surface">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">receipt_long</span>
+        <span class="font-label text-label-md">Billing</span>
+      </button>
+      <button type="button" data-nav="khata" class="bottom-nav-btn flex flex-col items-center justify-center gap-gutter-xs py-gutter-xs rounded text-light-on-surface-variant hover:text-light-on-surface">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">account_balance_wallet</span>
+        <span class="font-label text-label-md">Khata</span>
+      </button>
+      <button type="button" data-nav="stock" class="bottom-nav-btn flex flex-col items-center justify-center gap-gutter-xs py-gutter-xs rounded text-light-on-surface-variant hover:text-light-on-surface">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">inventory_2</span>
+        <span class="font-label text-label-md">Stock</span>
+      </button>
+    </nav>
+
+  </div>
+
+  <!-- ==================== MOBILE NUMBER + PIN LOGIN OVERLAY ==================== -->
+  <div id="view-lock" class="hidden fixed inset-0 z-50 bg-light-surface overflow-y-auto">
+    <div class="min-h-[884px] w-full max-w-[390px] mx-auto bg-light-surface px-page-margin py-gutter-xl flex flex-col justify-between gap-gutter-lg" data-stitch-vh="min-h-[884px]===min-h-screen">
+      <header class="flex flex-col items-center text-center gap-gutter-sm pt-gutter-md">
+        <img src="https://lh3.googleusercontent.com/aida/ALJJyrCj2fbtFdQSz43GbxhZVcfCFN3cThEtllcuXyaq_4vv7l7VnsrXkD1m-zfbkOeucmhrcSorfpcKBA7OckyV5-feihBMy0FwRdVRGbMUnyIYgKiLyTeW_-PBJ6-Dl3uz86vEEtCmOi6D-Ag3aSlnXNG34VWs4NyHQQ3775lgWmJ6JIerkSr4oc3RUS2BKbHvdxuekZx7n4d-x71n2GPPxsrxa3sDTugW3_ZktKaPmK_-ghd2Y_trOqbxWQ" alt="Secure JLP Security System logo" class="w-16 h-16 rounded-full object-cover border border-light-outline-variant">
+        <div class="flex flex-col gap-gutter-xs">
+          <h1 class="font-headline text-headline-lg text-light-on-surface">Secure JLP Login</h1>
+          <p class="font-body text-body-sm text-light-on-surface-variant">Owner Vault • UPI: qasim.mohd33@ybl</p>
+        </div>
+      </header>
+
+      <section aria-label="Mobile and PIN Login" class="flex flex-col items-center gap-gutter-md">
+        <div class="w-full max-w-[280px] flex flex-col gap-gutter-xs">
+          <label for="login-phone-input" class="font-label text-label-md text-light-on-surface-variant">Mobile Number</label>
+          <input id="login-phone-input" type="tel" value="8874633709" placeholder="Enter 10-digit Mobile No." class="w-full rounded border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface font-mono text-mono-md text-center">
+        </div>
+
+        <div class="flex flex-col items-center gap-gutter-xs">
+          <p class="font-title text-title-md text-light-on-surface">Enter 4-Digit PIN</p>
+          <div id="pin-dots" class="flex items-center gap-gutter-md py-gutter-xs" aria-live="polite">
+            <span class="pin-dot w-4 h-4 rounded-full border border-light-outline bg-light-surface-container-lowest"></span>
+            <span class="pin-dot w-4 h-4 rounded-full border border-light-outline bg-light-surface-container-lowest"></span>
+            <span class="pin-dot w-4 h-4 rounded-full border border-light-outline bg-light-surface-container-lowest"></span>
+            <span class="pin-dot w-4 h-4 rounded-full border border-light-outline bg-light-surface-container-lowest"></span>
+          </div>
+          <p id="pin-hint" class="font-body text-body-sm text-light-on-surface-variant">Default PIN: 1234</p>
+        </div>
+
+        <div class="grid grid-cols-3 gap-gutter-sm w-full max-w-[280px]">
+          <button type="button" data-digit="1" class="pin-key h-12 rounded-md bg-light-surface-container-lowest border border-light-outline-variant font-headline text-headline-md text-light-on-surface">1</button>
+          <button type="button" data-digit="2" class="pin-key h-12 rounded-md bg-light-surface-container-lowest border border-light-outline-variant font-headline text-headline-md text-light-on-surface">2</button>
+          <button type="button" data-digit="3" class="pin-key h-12 rounded-md bg-light-surface-container-lowest border border-light-outline-variant font-headline text-headline-md text-light-on-surface">3</button>
+          <button type="button" data-digit="4" class="pin-key h-12 rounded-md bg-light-surface-container-lowest border border-light-outline-variant font-headline text-headline-md text-light-on-surface">4</button>
+          <button type="button" data-digit="5" class="pin-key h-12 rounded-md bg-light-surface-container-lowest border border-light-outline-variant font-headline text-headline-md text-light-on-surface">5</button>
+          <button type="button" data-digit="6" class="pin-key h-12 rounded-md bg-light-surface-container-lowest border border-light-outline-variant font-headline text-headline-md text-light-on-surface">6</button>
+          <button type="button" data-digit="7" class="pin-key h-12 rounded-md bg-light-surface-container-lowest border border-light-outline-variant font-headline text-headline-md text-light-on-surface">7</button>
+          <button type="button" data-digit="8" class="pin-key h-12 rounded-md bg-light-surface-container-lowest border border-light-outline-variant font-headline text-headline-md text-light-on-surface">8</button>
+          <button type="button" data-digit="9" class="pin-key h-12 rounded-md bg-light-surface-container-lowest border border-light-outline-variant font-headline text-headline-md text-light-on-surface">9</button>
+          <button type="button" id="btn-face-unlock" aria-label="Quick Face ID Login" class="h-12 rounded-md bg-light-surface-container-low border border-light-outline-variant flex items-center justify-center text-light-tertiary">
+            <span class="material-symbols-outlined text-[24px]" aria-hidden="true">face</span>
+          </button>
+          <button type="button" data-digit="0" class="pin-key h-12 rounded-md bg-light-surface-container-lowest border border-light-outline-variant font-headline text-headline-md text-light-on-surface">0</button>
+          <button type="button" id="pin-backspace" aria-label="Delete digit" class="h-12 rounded-md bg-light-surface-container-low border border-light-outline-variant flex items-center justify-center text-light-on-surface-variant">
+            <span class="material-symbols-outlined text-[22px]" aria-hidden="true">backspace</span>
+          </button>
+        </div>
+      </section>
+
+      <footer class="flex flex-col gap-gutter-sm pb-gutter-md">
+        <button type="button" id="btn-unlock-vault" class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-md min-h-[44px] rounded bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-light-primary-container">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">login</span>
+          <span>Login to Secure JLP</span>
+        </button>
+        <p class="text-center font-body text-body-sm text-light-on-surface-variant">Ph: 8874633709 • qasim.mohd33@ybl</p>
+      </footer>
+    </div>
+  </div>
+
+  <script data-stitch-original-script="32fd9ab404f64820===../../uploads/3d7b9835-cfad-494b-8a5b-dc89821baecb-61ad76.png">
+    (function () {
+      var STORAGE_KEY = 'secure_jlp_vault_v3';
+
+      function getInitialState() {
+        return {
+          ownerPhone: '8874633709',
+          ownerPin: '1234',
+          upiId: 'qasim.mohd33@ybl',
+          cash: 0,
+          bank: 0,
+          todaySale: 0,
+          nextSaleNo: 1,
+          nextPurNo: 1,
+          parties: [],
+          stock: [],
+          transactions: []
+        };
+      }
+
+      function loadState() {
+        try {
+          var raw = window.localStorage.getItem(STORAGE_KEY);
+          if (raw) {
+            var parsed = JSON.parse(raw);
+            if (parsed && Array.isArray(parsed.parties) && Array.isArray(parsed.stock)) return parsed;
+          }
+        } catch (e) {}
+        return getInitialState();
+      }
+      function saveState() {
+        try { window.localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+      }
+
+      var state = loadState();
+      var currentTxFilter = 'all';
+      var currentKhataTab = 'all';
+      var currentStockTab = 'all';
+      var currentReportPeriod = 'dec';
+      var activeKhataPartyId = null;
+      var editingBillIdx = -1;
+      var editingStockId = null;
+
+      var billState = {
+        kind: 'sale',
+        taxMode: 'gst',
+        template: 'classic',
+        payMode: 'Cash',
+        items: []
+      };
+
+      function fmtINR(n) { return '₹ ' + Math.abs(Math.round(n)).toLocaleString('en-IN'); }
+
+      var toastTimer = null;
+      var lastBillSummary = '';
+      function showToast(msg, copyText) {
+        var el = document.getElementById('app-toast');
+        var txt = document.getElementById('app-toast-text');
+        var copyBtn = document.getElementById('app-toast-copy');
+        txt.textContent = msg;
+        lastBillSummary = copyText || '';
+        copyBtn.classList.toggle('hidden', !copyText);
+        el.classList.remove('hidden');
+        if (toastTimer) clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () { el.classList.add('hidden'); }, 4500);
+      }
+
+      document.getElementById('app-toast-copy').addEventListener('click', function () {
+        if (!lastBillSummary) return;
+        try {
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(lastBillSummary);
+            showToast('Bill copied — paste in WhatsApp');
+          }
+        } catch (e) {}
+      });
+
+      function switchView(viewName) {
+        document.querySelectorAll('[data-view]').forEach(function (v) {
+          v.classList.toggle('hidden', v.getAttribute('data-view') !== viewName);
+        });
+        document.querySelectorAll('.bottom-nav-btn').forEach(function (b) {
+          var isTarget = b.getAttribute('data-nav') === viewName;
+          b.setAttribute('aria-current', isTarget ? 'page' : 'false');
+          b.classList.toggle('text-light-primary', isTarget);
+          b.classList.toggle('bg-light-surface-variant', isTarget);
+          b.classList.toggle('text-light-on-surface-variant', !isTarget);
+          var icon = b.querySelector('.material-symbols-outlined');
+          if (icon) icon.style.fontVariationSettings = isTarget ? "'FILL' 1" : "'FILL' 0";
+        });
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+
+      document.querySelectorAll('[data-nav]').forEach(function (el) {
+        el.addEventListener('click', function () {
+          var target = el.getAttribute('data-nav');
+          var billMode = el.getAttribute('data-bill-mode');
+          var khataFilter = el.getAttribute('data-khata-filter');
+          var stockFilter = el.getAttribute('data-stock-filter');
+          if (billMode) setBillKind(billMode);
+          if (khataFilter) setKhataTab(khataFilter);
+          if (stockFilter) setStockTab(stockFilter);
+          switchView(target);
+        });
+      });
+
+      // ==================== HOME ====================
+      function renderHome() {
+        document.getElementById('header-owner-phone').textContent = state.ownerPhone || '8874633709';
+        document.getElementById('home-total-cash-bank').textContent = fmtINR(state.cash + state.bank);
+        document.getElementById('home-cash-bank-split').textContent = 'Cash ' + fmtINR(state.cash) + ' • Bank ' + fmtINR(state.bank);
+        document.getElementById('home-today-sale').textContent = 'Today Sale: ' + fmtINR(state.todaySale);
+
+        var collect = 0, collectCount = 0, pay = 0, payCount = 0;
+        state.parties.forEach(function (p) {
+          if (p.balance > 0) { collect += p.balance; collectCount += 1; }
+          else if (p.balance < 0) { pay += Math.abs(p.balance); payCount += 1; }
+        });
+        document.getElementById('home-to-collect').textContent = fmtINR(collect);
+        document.getElementById('home-collect-count').textContent = 'From ' + collectCount + (collectCount === 1 ? ' party' : ' parties');
+        document.getElementById('home-to-pay').textContent = fmtINR(pay);
+        document.getElementById('home-pay-count').textContent = 'To ' + payCount + (payCount === 1 ? ' supplier' : ' suppliers');
+
+        var totalUnits = 0, lowItems = [];
+        state.stock.forEach(function (s) {
+          totalUnits += s.qty;
+          if (s.qty <= s.min) lowItems.push(s.name + ' (' + s.qty + ' left)');
+        });
+        document.getElementById('home-stock-summary').textContent = totalUnits + ' items • ' + lowItems.length + ' low';
+        document.getElementById('home-low-stock-subtitle').textContent = lowItems.length + ' items below minimum qty';
+        document.getElementById('home-low-stock-badge').textContent = String(lowItems.length);
+        document.getElementById('home-low-stock-names').textContent = lowItems.length ? lowItems.join(', ') : 'All items above minimum stock level';
+
+        renderTxList();
+      }
+
+      function renderTxList() {
+        var list = document.getElementById('tx-list');
+        var countEl = document.getElementById('tx-count');
+        list.innerHTML = '';
+        var visible = 0;
+        state.transactions.forEach(function (tx) {
+          var show = currentTxFilter === 'all' || (currentTxFilter === 'due' ? tx.status === 'due' : tx.type === currentTxFilter);
+          if (!show) return;
+          visible += 1;
+          var li = document.createElement('li');
+          li.className = 'tx-row px-gutter-lg py-gutter-md flex items-center justify-between gap-gutter-md';
+          var amtColor = tx.status === 'due' && tx.type === 'sale' ? 'text-light-on-surface' : (tx.sign === '-' ? 'text-light-error' : 'text-light-secondary');
+          var badgeCls = tx.status === 'due' ? 'bg-light-error-container text-light-on-error-container' : 'bg-light-secondary-container text-light-on-secondary-container';
+          var badgeText = tx.status === 'due' ? 'Due' : (tx.type === 'payment' ? 'Settled' : 'Paid');
+          li.innerHTML =
+            '<div class="flex flex-col min-w-0">' +
+              '<span class="font-title text-title-md text-light-on-surface truncate">' + tx.party + '</span>' +
+              '<span class="font-body text-body-sm text-light-on-surface-variant truncate">' + tx.meta + '</span>' +
+            '</div>' +
+            '<div class="flex flex-col items-end gap-gutter-xs shrink-0">' +
+              '<span class="font-mono text-mono-md ' + amtColor + ' tabular-nums">' + (tx.sign ? tx.sign + ' ' : '') + fmtINR(tx.amount) + '</span>' +
+              '<span class="inline-flex items-center px-gutter-sm py-gutter-xs rounded-full ' + badgeCls + ' font-label text-label-md">' + badgeText + '</span>' +
+            '</div>';
+          list.appendChild(li);
+        });
+        countEl.textContent = visible + (visible === 1 ? ' entry' : ' entries');
+      }
+
+      document.querySelectorAll('.tx-filter-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          currentTxFilter = btn.getAttribute('data-filter');
+          document.querySelectorAll('.tx-filter-btn').forEach(function (b) {
+            var sel = b === btn;
+            b.setAttribute('aria-selected', String(sel));
+            b.classList.toggle('bg-light-primary', sel);
+            b.classList.toggle('text-light-on-primary', sel);
+            b.classList.toggle('bg-light-surface-container-low', !sel);
+            b.classList.toggle('border', !sel);
+            b.classList.toggle('border-light-outline-variant', !sel);
+            b.classList.toggle('text-light-on-surface-variant', !sel);
+          });
+          renderTxList();
+        });
+      });
+
+      // ==================== BILLING + TEMPLATES + WHATSAPP ====================
+      function setBillKind(kind) {
+        billState.kind = kind === 'purchase' ? 'purchase' : 'sale';
+        var isSale = billState.kind === 'sale';
+        document.getElementById('bill-kind-sale').className = isSale ? 'py-gutter-xs rounded bg-light-primary text-light-on-primary font-label text-label-md' : 'py-gutter-xs rounded text-light-on-surface-variant font-label text-label-md';
+        document.getElementById('bill-kind-purchase').className = !isSale ? 'py-gutter-xs rounded bg-light-primary text-light-on-primary font-label text-label-md' : 'py-gutter-xs rounded text-light-on-surface-variant font-label text-label-md';
+        document.getElementById('bill-heading').textContent = isSale ? 'Sale Bill' : 'Purchase Bill';
+        document.getElementById('bill-number-label').textContent = (isSale ? '#JLP-' + state.nextSaleNo : '#PUR-0' + state.nextPurNo) + ' • Today';
+        renderBilling();
+      }
+      document.getElementById('bill-kind-sale').addEventListener('click', function () { setBillKind('sale'); });
+      document.getElementById('bill-kind-purchase').addEventListener('click', function () { setBillKind('purchase'); });
+
+      function setTaxMode(mode) {
+        billState.taxMode = mode;
+        var isGst = mode === 'gst';
+        document.getElementById('bill-tax-gst').className = isGst ? 'px-gutter-md py-gutter-xs rounded-full bg-light-primary text-light-on-primary font-label text-label-md' : 'px-gutter-md py-gutter-xs rounded-full text-light-on-surface-variant font-label text-label-md';
+        document.getElementById('bill-tax-cash').className = !isGst ? 'px-gutter-md py-gutter-xs rounded-full bg-light-primary text-light-on-primary font-label text-label-md' : 'px-gutter-md py-gutter-xs rounded-full text-light-on-surface-variant font-label text-label-md';
+        renderBilling();
+      }
+      document.getElementById('bill-tax-gst').addEventListener('click', function () { setTaxMode('gst'); });
+      document.getElementById('bill-tax-cash').addEventListener('click', function () { setTaxMode('cash'); });
+
+      document.getElementById('btn-bill-pick-party').addEventListener('click', function () {
+        document.getElementById('bill-party-picker').classList.toggle('hidden');
+      });
+      document.getElementById('bill-party-select').addEventListener('change', function (e) {
+        var party = state.parties.find(function (p) { return p.id === e.target.value; });
+        if (party) {
+          document.getElementById('bill-customer-name').value = party.name;
+          document.getElementById('bill-customer-phone').value = party.phone.replace(/\s+/g, '');
+          document.getElementById('bill-party-picker').classList.add('hidden');
+          renderBilling();
+        }
+      });
+      document.getElementById('bill-customer-name').addEventListener('input', renderBilling);
+      document.getElementById('bill-customer-phone').addEventListener('input', renderBilling);
+
+      document.getElementById('btn-bill-toggle-add').addEventListener('click', function () {
+        editingBillIdx = -1;
+        document.getElementById('bill-form-title').textContent = 'Add Saman';
+        document.getElementById('btn-bill-delete-item').classList.add('hidden');
+        document.getElementById('bill-custom-name').value = '';
+        document.getElementById('bill-custom-qty').value = '1';
+        document.getElementById('bill-custom-rate').value = '1250';
+        document.getElementById('bill-add-form').classList.remove('hidden');
+      });
+      document.getElementById('btn-bill-cancel-item').addEventListener('click', function () {
+        document.getElementById('bill-add-form').classList.add('hidden');
+      });
+      document.getElementById('bill-catalog-select').addEventListener('change', function (e) {
+        var item = state.stock.find(function (s) { return s.id === e.target.value; });
+        if (item) {
+          document.getElementById('bill-custom-name').value = item.name;
+          document.getElementById('bill-custom-rate').value = billState.kind === 'sale' ? item.sale : item.pur;
+        }
+      });
+      document.getElementById('btn-bill-confirm-item').addEventListener('click', function () {
+        var name = document.getElementById('bill-custom-name').value.trim();
+        var qty = parseInt(document.getElementById('bill-custom-qty').value, 10) || 1;
+        var rate = parseFloat(document.getElementById('bill-custom-rate').value) || 0;
+        if (!name || rate <= 0) { showToast('Saman ka naam aur rate daalein'); return; }
+        if (editingBillIdx >= 0) billState.items[editingBillIdx] = { name: name, qty: qty, rate: rate };
+        else billState.items.push({ name: name, qty: qty, rate: rate });
+        editingBillIdx = -1;
+        document.getElementById('bill-add-form').classList.add('hidden');
+        renderBilling();
+      });
+      document.getElementById('btn-bill-delete-item').addEventListener('click', function () {
+        if (editingBillIdx >= 0) {
+          billState.items.splice(editingBillIdx, 1);
+          editingBillIdx = -1;
+          document.getElementById('bill-add-form').classList.add('hidden');
+          renderBilling();
+        }
+      });
+
+      document.querySelectorAll('.bill-pay-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          billState.payMode = btn.getAttribute('data-pay-mode');
+          document.querySelectorAll('.bill-pay-btn').forEach(function (b) {
+            var active = b === btn;
+            b.className = active
+              ? 'bill-pay-btn py-gutter-xs rounded bg-light-secondary-container text-light-on-secondary-container font-label text-label-md'
+              : 'bill-pay-btn py-gutter-xs rounded bg-light-surface-container-low border border-light-outline-variant text-light-on-surface-variant font-label text-label-md';
+          });
+          renderBilling();
+        });
+      });
+
+      document.querySelectorAll('.bill-tpl-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          billState.template = btn.getAttribute('data-tpl');
+          document.querySelectorAll('.bill-tpl-btn').forEach(function (b) {
+            var sel = b === btn;
+            b.className = sel
+              ? 'bill-tpl-btn shrink-0 px-gutter-md py-gutter-xs rounded-full bg-light-primary text-light-on-primary font-label text-label-md'
+              : 'bill-tpl-btn shrink-0 px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-low border border-light-outline-variant text-light-on-surface-variant font-label text-label-md';
+          });
+          renderBilling();
+        });
+      });
+
+      document.getElementById('btn-toggle-preview').addEventListener('click', function () {
+        document.getElementById('official-bill-preview').classList.toggle('hidden');
+      });
+
+      function buildWhatsAppText(billNo, custName, subtotal, gst, grand) {
+        var lines = [];
+        lines.push('*SECURE JLP SECURITY SYSTEM*');
+        lines.push('Ph: ' + state.ownerPhone + ' | UPI: ' + state.upiId);
+        lines.push('--------------------------------');
+        lines.push((billState.template === 'quotation' ? 'Quotation: ' : 'Invoice: ') + billNo);
+        lines.push('Customer: ' + custName);
+        lines.push('Mode: ' + billState.payMode + (billState.taxMode === 'gst' ? ' (GST 18%)' : ' (Cash)'));
+        lines.push('--------------------------------');
+        billState.items.forEach(function (it, idx) {
+          lines.push((idx + 1) + '. ' + it.name + ' (' + it.qty + ' x ₹' + it.rate + ') = ₹' + (it.qty * it.rate));
+        });
+        lines.push('--------------------------------');
+        lines.push('Subtotal: ' + fmtINR(subtotal));
+        if (gst > 0) lines.push('GST (18%): ' + fmtINR(gst));
+        lines.push('*Grand Total: ' + fmtINR(grand) + '*');
+        lines.push('Pay via UPI: ' + state.upiId);
+        lines.push('Thank you for your business!');
+        return lines.join('\n');
+      }
+
+      function renderOfficialTemplate(billNo, custName, custPhone, subtotal, gst, grand) {
+        var box = document.getElementById('official-bill-preview');
+        var rowsHtml = billState.items.map(function (it, i) {
+          return '<div class="flex justify-between py-gutter-xs border-b border-light-outline-variant font-body text-body-sm">' +
+            '<span class="truncate pr-2">' + (i + 1) + '. ' + it.name + ' (' + it.qty + '×₹' + it.rate + ')</span>' +
+            '<span class="font-mono tabular-nums shrink-0">' + fmtINR(it.qty * it.rate) + '</span>' +
+          '</div>';
+        }).join('');
+
+        var docTitle = billState.template === 'quotation' ? 'OFFICIAL QUOTATION' : (billState.kind === 'sale' ? 'TAX INVOICE' : 'PURCHASE BILL');
+        if (billState.template === 'thermal') {
+          box.innerHTML =
+            '<div class="font-mono text-mono-sm text-center border-b border-dashed border-light-outline pb-gutter-sm">' +
+              '<div class="font-bold">SECURE JLP SECURITY SYSTEM</div>' +
+              '<div>Ph: ' + state.ownerPhone + '</div>' +
+              '<div>UPI: ' + state.upiId + '</div>' +
+              '<div class="mt-1">' + billNo + ' • ' + custName + '</div>' +
+            '</div>' +
+            '<div class="py-gutter-xs">' + rowsHtml + '</div>' +
+            '<div class="font-mono text-mono-sm pt-gutter-xs border-t border-dashed border-light-outline flex justify-between font-bold">' +
+              '<span>TOTAL (' + billState.payMode + ')</span><span>' + fmtINR(grand) + '</span>' +
+            '</div>';
+          return;
+        }
+
+        var headerBg = billState.template === 'terracotta'
+          ? 'bg-light-primary text-light-on-primary rounded p-gutter-md'
+          : 'border-b-2 border-light-primary pb-gutter-sm';
+
+        box.innerHTML =
+          '<div class="' + headerBg + ' flex items-center justify-between gap-gutter-sm">' +
+            '<div class="flex items-center gap-gutter-sm min-w-0">' +
+              '<img src="https://lh3.googleusercontent.com/aida/ALJJyrCj2fbtFdQSz43GbxhZVcfCFN3cThEtllcuXyaq_4vv7l7VnsrXkD1m-zfbkOeucmhrcSorfpcKBA7OckyV5-feihBMy0FwRdVRGbMUnyIYgKiLyTeW_-PBJ6-Dl3uz86vEEtCmOi6D-Ag3aSlnXNG34VWs4NyHQQ3775lgWmJ6JIerkSr4oc3RUS2BKbHvdxuekZx7n4d-x71n2GPPxsrxa3sDTugW3_ZktKaPmK_-ghd2Y_trOqbxWQ" alt="Logo" class="w-10 h-10 rounded-full object-cover border border-light-outline-variant">' +
+              '<div class="min-w-0">' +
+                '<div class="font-headline text-title-md leading-tight truncate">SECURE JLP SECURITY SYSTEM</div>' +
+                '<div class="font-body text-body-sm opacity-90">Ph: ' + state.ownerPhone + '</div>' +
+              '</div>' +
+            '</div>' +
+            '<span class="font-label text-label-md shrink-0">' + docTitle + '</span>' +
+          '</div>' +
+          '<div class="flex justify-between font-body text-body-sm text-light-on-surface-variant">' +
+            '<span>Bill To: <strong class="text-light-on-surface">' + custName + '</strong>' + (custPhone ? ' (' + custPhone + ')' : '') + '</span>' +
+            '<span class="font-mono">' + billNo + '</span>' +
+          '</div>' +
+          '<div>' + rowsHtml + '</div>' +
+          '<div class="flex flex-col gap-gutter-xs pt-gutter-xs font-body text-body-sm">' +
+            (gst > 0 ? '<div class="flex justify-between"><span>CGST (9%) + SGST (9%)</span><span class="font-mono">' + fmtINR(gst) + '</span></div>' : '') +
+            '<div class="flex justify-between font-headline text-title-md text-light-primary">' +
+              '<span>Grand Total</span><span class="font-mono">' + fmtINR(grand) + '</span>' +
+            '</div>' +
+          '</div>' +
+          '<div class="pt-gutter-sm border-t border-light-outline-variant flex items-center justify-between font-body text-body-sm">' +
+            '<span>UPI: <strong class="font-mono text-light-primary">' + state.upiId + '</strong></span>' +
+            '<span class="text-light-on-surface-variant">Auth. Signatory</span>' +
+          '</div>';
+      }
+
+      function renderBilling() {
+        var partySelect = document.getElementById('bill-party-select');
+        partySelect.innerHTML = '<option value="">-- Saved Party Chunein --</option>';
+        state.parties.forEach(function (p) {
+          var opt = document.createElement('option');
+          opt.value = p.id;
+          opt.textContent = p.name + ' (' + p.phone + ')';
+          partySelect.appendChild(opt);
+        });
+
+        var catSelect = document.getElementById('bill-catalog-select');
+        catSelect.innerHTML = '<option value="">-- Custom Saman --</option>';
+        state.stock.forEach(function (s) {
+          var opt = document.createElement('option');
+          opt.value = s.id;
+          opt.textContent = s.name + ' (₹ ' + (billState.kind === 'sale' ? s.sale : s.pur) + ')';
+          catSelect.appendChild(opt);
+        });
+
+        var list = document.getElementById('bill-items-list');
+        list.innerHTML = '';
+        var subtotal = 0;
+        billState.items.forEach(function (item, idx) {
+          var lineTotal = item.qty * item.rate;
+          subtotal += lineTotal;
+          var li = document.createElement('li');
+          li.className = 'px-gutter-lg py-gutter-md flex items-center justify-between gap-gutter-sm';
+          li.innerHTML =
+            '<div class="flex flex-col min-w-0">' +
+              '<span class="font-title text-title-md text-light-on-surface truncate">' + item.name + '</span>' +
+              '<span class="font-body text-body-sm text-light-on-surface-variant tabular-nums">' + item.qty + ' × ' + fmtINR(item.rate) + (billState.taxMode === 'gst' ? ' • GST 18%' : '') + '</span>' +
+            '</div>' +
+            '<div class="flex items-center gap-gutter-xs shrink-0">' +
+              '<button type="button" data-bill-edit="' + idx + '" aria-label="Edit item" class="w-7 h-7 rounded bg-light-surface-container-low border border-light-outline-variant flex items-center justify-center text-light-primary"><span class="material-symbols-outlined text-[15px]">edit</span></button>' +
+              '<button type="button" data-bill-dec="' + idx + '" class="w-7 h-7 rounded bg-light-surface-container-low border border-light-outline-variant font-label text-label-md">-</button>' +
+              '<button type="button" data-bill-inc="' + idx + '" class="w-7 h-7 rounded bg-light-surface-container-low border border-light-outline-variant font-label text-label-md">+</button>' +
+              '<span class="font-mono text-mono-md text-light-on-surface tabular-nums min-w-[64px] text-right">' + fmtINR(lineTotal) + '</span>' +
+            '</div>';
+          list.appendChild(li);
+        });
+
+        list.querySelectorAll('[data-bill-edit]').forEach(function (b) {
+          b.addEventListener('click', function () {
+            editingBillIdx = parseInt(b.getAttribute('data-bill-edit'), 10);
+            var it = billState.items[editingBillIdx];
+            document.getElementById('bill-form-title').textContent = 'Edit Saman';
+            document.getElementById('bill-custom-name').value = it.name;
+            document.getElementById('bill-custom-qty').value = String(it.qty);
+            document.getElementById('bill-custom-rate').value = String(it.rate);
+            document.getElementById('btn-bill-delete-item').classList.remove('hidden');
+            document.getElementById('bill-add-form').classList.remove('hidden');
+          });
+        });
+        list.querySelectorAll('[data-bill-inc]').forEach(function (b) {
+          b.addEventListener('click', function () {
+            billState.items[parseInt(b.getAttribute('data-bill-inc'), 10)].qty += 1;
+            renderBilling();
+          });
+        });
+        list.querySelectorAll('[data-bill-dec]').forEach(function (b) {
+          b.addEventListener('click', function () {
+            var idx = parseInt(b.getAttribute('data-bill-dec'), 10);
+            if (billState.items[idx].qty > 1) billState.items[idx].qty -= 1;
+            else billState.items.splice(idx, 1);
+            renderBilling();
+          });
+        });
+
+        document.getElementById('bill-items-heading').textContent = 'Items (' + billState.items.length + ')';
+        var gst = billState.taxMode === 'gst' ? Math.round(subtotal * 0.18) : 0;
+        var grand = subtotal + gst;
+        document.getElementById('bill-subtotal').textContent = fmtINR(subtotal);
+        document.getElementById('bill-gst-label').textContent = billState.taxMode === 'gst' ? 'CGST + SGST (18%)' : 'Cash Bill (0% GST)';
+        document.getElementById('bill-gst-amount').textContent = fmtINR(gst);
+        document.getElementById('bill-grand-total').textContent = fmtINR(grand);
+
+        var custName = document.getElementById('bill-customer-name').value.trim() || 'Walk-in Customer';
+        var custPhone = document.getElementById('bill-customer-phone').value.replace(/\D/g, '');
+        var billNo = billState.kind === 'sale' ? '#JLP-' + state.nextSaleNo : '#PUR-0' + state.nextPurNo;
+        renderOfficialTemplate(billNo, custName, custPhone, subtotal, gst, grand);
+
+        var waMsg = encodeURIComponent(buildWhatsAppText(billNo, custName, subtotal, gst, grand));
+        var waNum = custPhone.length === 10 ? '91' + custPhone : custPhone;
+        document.getElementById('btn-whatsapp-bill').href = 'https://wa.me/' + waNum + '?text=' + waMsg;
+      }
+
+      document.getElementById('btn-save-bill').addEventListener('click', function () {
+        if (!billState.items.length) { showToast('Kam se kam 1 item add karein'); return; }
+        var subtotal = billState.items.reduce(function (acc, it) { return acc + it.qty * it.rate; }, 0);
+        var gst = billState.taxMode === 'gst' ? Math.round(subtotal * 0.18) : 0;
+        var grand = subtotal + gst;
+        var custName = document.getElementById('bill-customer-name').value.trim() || 'Walk-in Customer';
+        var custPhone = document.getElementById('bill-customer-phone').value.replace(/\D/g, '') || state.ownerPhone;
+        var party = state.parties.find(function (p) { return p.name.toLowerCase() === custName.toLowerCase(); });
+        if (!party) {
+          party = { id: 'p' + Date.now(), name: custName, phone: custPhone, balance: 0, note: 'Added via Bill' };
+          state.parties.unshift(party);
+        }
+
+        var isSale = billState.kind === 'sale';
+        var billNo = isSale ? '#JLP-' + state.nextSaleNo : '#PUR-0' + state.nextPurNo;
+        if (isSale) state.nextSaleNo += 1; else state.nextPurNo += 1;
+
+        var isDue = billState.payMode === 'Udhar';
+        if (isSale) {
+          state.todaySale += grand;
+          if (isDue) party.balance += grand;
+          else if (billState.payMode === 'Cash') state.cash += grand;
+          else state.bank += grand;
+        } else {
+          if (isDue) party.balance -= grand;
+          else if (billState.payMode === 'Cash') state.cash = Math.max(0, state.cash - grand);
+          else state.bank = Math.max(0, state.bank - grand);
+        }
+
+        billState.items.forEach(function (it) {
+          var s = state.stock.find(function (st) { return st.name.toLowerCase() === it.name.toLowerCase(); });
+          if (s) {
+            if (isSale) s.qty = Math.max(0, s.qty - it.qty);
+            else s.qty += it.qty;
+          }
+        });
+
+        state.transactions.unshift({
+          party: custName,
+          meta: (isSale ? 'Sale Bill ' : 'Purchase ') + billNo + ' • Just now',
+          amount: grand,
+          type: isSale ? 'sale' : 'purchase',
+          status: isDue ? 'due' : 'paid',
+          sign: isSale ? (isDue ? '' : '+') : '-'
+        });
+
+        saveState();
+        renderAll();
+        showToast((isSale ? 'Sale Bill ' : 'Purchase ') + billNo + ' saved!', buildWhatsAppText(billNo, custName, subtotal, gst, grand));
+        switchView('home');
+      });
+
+      // ==================== KHATA ====================
+      function setKhataTab(tab) {
+        currentKhataTab = tab;
+        document.querySelectorAll('.khata-tab-btn').forEach(function (b) {
+          var sel = b.getAttribute('data-khata-tab') === tab;
+          b.setAttribute('aria-selected', String(sel));
+          b.className = sel
+            ? 'khata-tab-btn shrink-0 px-gutter-md py-gutter-xs rounded-full bg-light-primary text-light-on-primary font-label text-label-md'
+            : 'khata-tab-btn shrink-0 px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-low border border-light-outline-variant text-light-on-surface-variant font-label text-label-md';
+        });
+        renderKhata();
+      }
+      document.querySelectorAll('.khata-tab-btn').forEach(function (b) {
+        b.addEventListener('click', function () { setKhataTab(b.getAttribute('data-khata-tab')); });
+      });
+      document.getElementById('khata-search').addEventListener('input', renderKhata);
+      document.getElementById('btn-khata-toggle-add').addEventListener('click', function () {
+        document.getElementById('khata-add-form').classList.toggle('hidden');
+      });
+      document.getElementById('btn-khata-cancel-add').addEventListener('click', function () {
+        document.getElementById('khata-add-form').classList.add('hidden');
+      });
+      document.getElementById('btn-khata-save-party').addEventListener('click', function () {
+        var name = document.getElementById('khata-new-name').value.trim();
+        var phone = document.getElementById('khata-new-phone').value.trim() || state.ownerPhone;
+        var type = document.getElementById('khata-new-type').value;
+        var opening = parseFloat(document.getElementById('khata-new-opening').value) || 0;
+        if (!name) { showToast('Party ka naam likhein'); return; }
+        state.parties.unshift({
+          id: 'p' + Date.now(), name: name, phone: phone,
+          balance: type === 'dena' ? -Math.abs(opening) : Math.abs(opening), note: 'Added Today'
+        });
+        document.getElementById('khata-new-name').value = '';
+        document.getElementById('khata-new-phone').value = '';
+        document.getElementById('khata-new-opening').value = '0';
+        document.getElementById('khata-add-form').classList.add('hidden');
+        saveState(); renderAll(); showToast(name + ' Khata me add ho gaya');
+      });
+      document.getElementById('btn-khata-close-entry').addEventListener('click', function () {
+        document.getElementById('khata-entry-form').classList.add('hidden');
+        activeKhataPartyId = null;
+      });
+      function applyKhataEntry(isGotPayment) {
+        var amt = parseFloat(document.getElementById('khata-entry-amount').value) || 0;
+        var party = state.parties.find(function (p) { return p.id === activeKhataPartyId; });
+        if (!party || amt <= 0) { showToast('Sahi amount daalein'); return; }
+        if (isGotPayment) {
+          party.balance -= amt; state.cash += amt;
+          state.transactions.unshift({ party: party.name, meta: 'Payment Received • Just now', amount: amt, type: 'payment', status: 'paid', sign: '+' });
+        } else {
+          party.balance += amt;
+          state.transactions.unshift({ party: party.name, meta: 'Udhar Entry • Just now', amount: amt, type: 'sale', status: 'due', sign: '' });
+        }
+        document.getElementById('khata-entry-amount').value = '';
+        document.getElementById('khata-entry-form').classList.add('hidden');
+        saveState(); renderAll(); showToast(party.name + ' ka khata update ho gaya');
+      }
+      document.getElementById('btn-khata-got').addEventListener('click', function () { applyKhataEntry(true); });
+      document.getElementById('btn-khata-gave').addEventListener('click', function () { applyKhataEntry(false); });
+
+      function renderKhata() {
+        var collect = 0, collectCount = 0, pay = 0, payCount = 0;
+        state.parties.forEach(function (p) {
+          if (p.balance > 0) { collect += p.balance; collectCount += 1; }
+          else if (p.balance < 0) { pay += Math.abs(p.balance); payCount += 1; }
+        });
+        document.getElementById('khata-total-collect').textContent = fmtINR(collect);
+        document.getElementById('khata-count-collect').textContent = collectCount + ' customers';
+        document.getElementById('khata-total-pay').textContent = fmtINR(pay);
+        document.getElementById('khata-count-pay').textContent = payCount + ' suppliers';
+
+        var q = (document.getElementById('khata-search').value || '').toLowerCase();
+        var list = document.getElementById('khata-list');
+        list.innerHTML = '';
+        state.parties.forEach(function (p) {
+          if (q && p.name.toLowerCase().indexOf(q) === -1) return;
+          if (currentKhataTab === 'lena' && p.balance <= 0) return;
+          if (currentKhataTab === 'dena' && p.balance >= 0) return;
+          if (currentKhataTab === 'settled' && p.balance !== 0) return;
+          var li = document.createElement('li');
+          li.className = 'px-gutter-lg py-gutter-md flex items-center justify-between gap-gutter-md cursor-pointer hover:bg-light-surface-container-low';
+          var amtHtml = p.balance > 0
+            ? '<span class="font-mono text-mono-md text-light-secondary tabular-nums">+ ' + fmtINR(p.balance) + '</span><span class="font-label text-label-md text-light-primary">Lena Hai</span>'
+            : (p.balance < 0
+              ? '<span class="font-mono text-mono-md text-light-error tabular-nums">- ' + fmtINR(p.balance) + '</span><span class="font-label text-label-md text-light-error">Dena Hai</span>'
+              : '<span class="font-mono text-mono-md text-light-on-surface-variant tabular-nums">₹ 0</span><span class="inline-flex items-center px-gutter-sm py-gutter-xs rounded-full bg-light-secondary-container text-light-on-secondary-container font-label text-label-md">Settled</span>');
+          li.innerHTML =
+            '<div class="flex flex-col min-w-0">' +
+              '<span class="font-title text-title-md text-light-on-surface truncate">' + p.name + '</span>' +
+              '<span class="font-body text-body-sm text-light-on-surface-variant truncate">' + p.note + ' • Tap to update</span>' +
+            '</div>' +
+            '<div class="flex flex-col items-end gap-gutter-xs shrink-0">' + amtHtml + '</div>';
+          li.addEventListener('click', function () {
+            activeKhataPartyId = p.id;
+            document.getElementById('khata-entry-party-label').textContent = p.name;
+            document.getElementById('khata-entry-form').classList.remove('hidden');
+            document.getElementById('khata-entry-amount').focus();
+          });
+          list.appendChild(li);
+        });
+      }
+
+      // ==================== STOCK (ADD + EDIT) ====================
+      function setStockTab(tab) {
+        currentStockTab = tab;
+        document.querySelectorAll('.stock-tab-btn').forEach(function (b) {
+          var sel = b.getAttribute('data-stock-tab') === tab;
+          b.setAttribute('aria-selected', String(sel));
+          b.className = sel
+            ? 'stock-tab-btn shrink-0 px-gutter-md py-gutter-xs rounded-full bg-light-primary text-light-on-primary font-label text-label-md'
+            : 'stock-tab-btn shrink-0 px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-low border border-light-outline-variant text-light-on-surface-variant font-label text-label-md';
+        });
+        renderStock();
+      }
+      document.querySelectorAll('.stock-tab-btn').forEach(function (b) {
+        b.addEventListener('click', function () { setStockTab(b.getAttribute('data-stock-tab')); });
+      });
+      document.getElementById('stock-search').addEventListener('input', renderStock);
+      document.getElementById('btn-stock-toggle-add').addEventListener('click', function () {
+        editingStockId = null;
+        document.getElementById('stock-form-title').textContent = 'Add Stock Item';
+        document.getElementById('stock-new-name').value = '';
+        document.getElementById('stock-new-qty').value = '5';
+        document.getElementById('stock-new-sale').value = '';
+        document.getElementById('stock-new-pur').value = '';
+        document.getElementById('stock-add-form').classList.remove('hidden');
+      });
+      document.getElementById('btn-stock-cancel-add').addEventListener('click', function () {
+        document.getElementById('stock-add-form').classList.add('hidden');
+      });
+      document.getElementById('btn-stock-save-item').addEventListener('click', function () {
+        var name = document.getElementById('stock-new-name').value.trim();
+        var cat = document.getElementById('stock-new-cat').value;
+        var qty = parseInt(document.getElementById('stock-new-qty').value, 10) || 0;
+        var sale = parseFloat(document.getElementById('stock-new-sale').value) || 0;
+        var pur = parseFloat(document.getElementById('stock-new-pur').value) || 0;
+        if (!name || sale <= 0) { showToast('Saman ka naam aur sale rate daalein'); return; }
+        if (editingStockId) {
+          var ex = state.stock.find(function (x) { return x.id === editingStockId; });
+          if (ex) { ex.name = name; ex.cat = cat; ex.qty = qty; ex.sale = sale; ex.pur = pur; }
+          showToast(name + ' update ho gaya');
+        } else {
+          state.stock.unshift({ id: 's' + Date.now(), name: name, cat: cat, qty: qty, min: 5, sale: sale, pur: pur });
+          showToast(name + ' stock me add ho gaya');
+        }
+        editingStockId = null;
+        document.getElementById('stock-add-form').classList.add('hidden');
+        saveState(); renderAll();
+      });
+
+      function renderStock() {
+        var totalVal = 0, totalQty = 0, lowCount = 0;
+        state.stock.forEach(function (s) {
+          totalVal += s.qty * s.pur; totalQty += s.qty;
+          if (s.qty <= s.min) lowCount += 1;
+        });
+        document.getElementById('stock-total-value').textContent = fmtINR(totalVal);
+        document.getElementById('stock-active-count').textContent = totalQty + ' active items';
+        document.getElementById('stock-low-count').textContent = lowCount + ' Items';
+
+        var q = (document.getElementById('stock-search').value || '').toLowerCase();
+        var list = document.getElementById('stock-list');
+        list.innerHTML = '';
+        state.stock.forEach(function (s) {
+          if (q && s.name.toLowerCase().indexOf(q) === -1) return;
+          if (currentStockTab === 'low' && s.qty > s.min) return;
+          if ((currentStockTab === 'CCTV' || currentStockTab === 'Networking') && s.cat !== currentStockTab) return;
+          var isLow = s.qty <= s.min;
+          var badgeCls = isLow ? 'bg-light-error-container text-light-on-error-container' : 'bg-light-secondary-container text-light-on-secondary-container';
+          var li = document.createElement('li');
+          li.className = 'px-gutter-lg py-gutter-md flex items-center justify-between gap-gutter-sm';
+          li.innerHTML =
+            '<div class="flex flex-col min-w-0">' +
+              '<span class="font-title text-title-md text-light-on-surface truncate">' + s.name + '</span>' +
+              '<span class="font-body text-body-sm text-light-on-surface-variant tabular-nums">Sale ' + fmtINR(s.sale) + ' • Pur ' + fmtINR(s.pur) + '</span>' +
+            '</div>' +
+            '<div class="flex items-center gap-gutter-xs shrink-0">' +
+              '<button type="button" data-stock-edit="' + s.id + '" aria-label="Edit stock item" class="w-7 h-7 rounded bg-light-surface-container-low border border-light-outline-variant flex items-center justify-center text-light-primary"><span class="material-symbols-outlined text-[15px]">edit</span></button>' +
+              '<button type="button" data-stock-dec="' + s.id + '" class="w-7 h-7 rounded bg-light-surface-container-low border border-light-outline-variant font-label text-label-md">-</button>' +
+              '<span class="inline-flex items-center px-gutter-sm py-gutter-xs rounded-full ' + badgeCls + ' font-label text-label-md tabular-nums">' + s.qty + (isLow ? ' left' : ' pcs') + '</span>' +
+              '<button type="button" data-stock-inc="' + s.id + '" class="w-7 h-7 rounded bg-light-surface-container-low border border-light-outline-variant font-label text-label-md">+</button>' +
+            '</div>';
+          list.appendChild(li);
+        });
+
+        list.querySelectorAll('[data-stock-edit]').forEach(function (b) {
+          b.addEventListener('click', function () {
+            var item = state.stock.find(function (x) { return x.id === b.getAttribute('data-stock-edit'); });
+            if (!item) return;
+            editingStockId = item.id;
+            document.getElementById('stock-form-title').textContent = 'Edit Stock Item';
+            document.getElementById('stock-new-name').value = item.name;
+            document.getElementById('stock-new-cat').value = item.cat;
+            document.getElementById('stock-new-qty').value = String(item.qty);
+            document.getElementById('stock-new-sale').value = String(item.sale);
+            document.getElementById('stock-new-pur').value = String(item.pur);
+            document.getElementById('stock-add-form').classList.remove('hidden');
+          });
+        });
+        list.querySelectorAll('[data-stock-inc]').forEach(function (b) {
+          b.addEventListener('click', function () {
+            var item = state.stock.find(function (x) { return x.id === b.getAttribute('data-stock-inc'); });
+            if (item) { item.qty += 1; saveState(); renderAll(); }
+          });
+        });
+        list.querySelectorAll('[data-stock-dec]').forEach(function (b) {
+          b.addEventListener('click', function () {
+            var item = state.stock.find(function (x) { return x.id === b.getAttribute('data-stock-dec'); });
+            if (item && item.qty > 0) { item.qty -= 1; saveState(); renderAll(); }
+          });
+        });
+      }
+
+      // ==================== REPORTS & LOGIN SETTINGS ====================
+      document.querySelectorAll('.report-tab-btn').forEach(function (b) {
+        b.addEventListener('click', function () {
+          currentReportPeriod = b.getAttribute('data-report-period');
+          document.querySelectorAll('.report-tab-btn').forEach(function (btn) {
+            var sel = btn === b;
+            btn.setAttribute('aria-selected', String(sel));
+            btn.className = sel
+              ? 'report-tab-btn shrink-0 px-gutter-md py-gutter-xs rounded-full bg-light-primary text-light-on-primary font-label text-label-md'
+              : 'report-tab-btn shrink-0 px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-low border border-light-outline-variant text-light-on-surface-variant font-label text-label-md';
+          });
+          renderReports();
+        });
+      });
+      function renderReports() {
+        var sales = 0, purchase = 0;
+        state.transactions.forEach(function (tx) {
+          if (tx.type === 'sale') sales += tx.amount;
+          else if (tx.type === 'purchase') purchase += tx.amount;
+        });
+        var outGst = Math.round(sales * 0.18 / 1.18);
+        var inGst = Math.round(purchase * 0.18 / 1.18);
+        var net = Math.max(0, outGst - inGst);
+        var profit = sales - purchase;
+        document.getElementById('rep-profit').textContent = 'Profit: ' + (profit < 0 ? '- ' : '') + fmtINR(profit);
+        document.getElementById('rep-net-gst').textContent = fmtINR(net);
+        document.getElementById('rep-gst-split').textContent = 'Output ' + fmtINR(outGst) + ' • Input ITC ' + fmtINR(inGst);
+        document.getElementById('rep-sales').textContent = fmtINR(sales);
+        document.getElementById('rep-purchase').textContent = fmtINR(purchase);
+        document.getElementById('set-owner-phone').value = state.ownerPhone || '8874633709';
+        document.getElementById('set-owner-pin').value = state.ownerPin || '1234';
+      }
+      document.getElementById('btn-save-login-settings').addEventListener('click', function () {
+        var ph = document.getElementById('set-owner-phone').value.replace(/\D/g, '');
+        var pn = document.getElementById('set-owner-pin').value.replace(/\D/g, '');
+        if (ph.length < 10 || pn.length !== 4) { showToast('10-digit Mobile No. aur 4-digit PIN daalein'); return; }
+        state.ownerPhone = ph;
+        state.ownerPin = pn;
+        saveState(); renderAll();
+        showToast('Login Mobile No. & PIN update ho gaya');
+      });
+      document.getElementById('btn-reset-demo').addEventListener('click', function () {
+        state = getInitialState(); saveState(); renderAll(); showToast('Saara data clear ho gaya');
+      });
+
+      // ==================== MOBILE + PIN LOGIN ====================
+      var pinCode = '';
+      function renderPinDots() {
+        document.querySelectorAll('.pin-dot').forEach(function (dot, idx) {
+          var filled = idx < pinCode.length;
+          dot.classList.toggle('bg-light-primary', filled);
+          dot.classList.toggle('border-light-primary', filled);
+          dot.classList.toggle('bg-light-surface-container-lowest', !filled);
+          dot.classList.toggle('border-light-outline', !filled);
+        });
+      }
+      function openLock() {
+        pinCode = '';
+        renderPinDots();
+        document.getElementById('login-phone-input').value = state.ownerPhone || '8874633709';
+        document.getElementById('pin-hint').textContent = 'PIN: ' + (state.ownerPin === '1234' ? '1234 (default)' : 'Saved PIN');
+        document.getElementById('view-lock').classList.remove('hidden');
+      }
+      function attemptLogin(skipPinCheck) {
+        var enteredPhone = document.getElementById('login-phone-input').value.replace(/\D/g, '');
+        if (enteredPhone !== state.ownerPhone) {
+          document.getElementById('pin-hint').textContent = 'Registered number ' + state.ownerPhone + ' daalein';
+          return;
+        }
+        if (skipPinCheck || pinCode === state.ownerPin || (pinCode === '' && skipPinCheck)) {
+          document.getElementById('view-lock').classList.add('hidden');
+          showToast('Welcome, ' + state.ownerPhone);
+        } else {
+          document.getElementById('pin-hint').textContent = 'Galat PIN — dobara try karein';
+          setTimeout(function () { pinCode = ''; renderPinDots(); }, 450);
+        }
+      }
+      document.getElementById('btn-open-lock').addEventListener('click', openLock);
+      document.getElementById('btn-face-unlock').addEventListener('click', function () { attemptLogin(true); });
+      document.getElementById('btn-unlock-vault').addEventListener('click', function () { attemptLogin(pinCode.length === 0); });
+      document.querySelectorAll('.pin-key').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          if (pinCode.length >= 4) return;
+          pinCode += btn.getAttribute('data-digit');
+          renderPinDots();
+          if (pinCode.length === 4) attemptLogin(false);
+        });
+      });
+      document.getElementById('pin-backspace').addEventListener('click', function () {
+        pinCode = pinCode.slice(0, -1);
+        renderPinDots();
+      });
+
+      function renderAll() {
+        renderHome();
+        renderBilling();
+        renderKhata();
+        renderStock();
+        renderReports();
+      }
+      renderAll();
+    })();
+  </script>
+
+
+</body></html>
